@@ -33,6 +33,10 @@ pnpm build
 pnpm start
 ```
 
+## Checks
+
+`pnpm install` turns on a Git hook (`.githooks/pre-commit`) that runs the type check and the tests before every commit. `git commit --no-verify` skips it once. On GitHub, `.github/workflows/ci.yml` runs the same checks and the build for every pull request and for `main`.
+
 ## Project structure
 
 ```
