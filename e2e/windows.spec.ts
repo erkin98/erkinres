@@ -86,12 +86,33 @@ test("a double click on the title bar maximises, and restores", async ({ page })
   await expect(about).not.toHaveAttribute("data-maximised")
 })
 
-test("every shortcut opens its window with the focus in it", async ({ page }) => {
-  for (const [name, id] of [["Projects", "projects"], ["Experience", "experience"], ["Skills", "skills"], ["Contact", "contact"], ["Notepad", "notepad"]] as const) {
-    await shortcut(page, name).click()
-    await expect(win(page, id)).toHaveAttribute("data-active")
-    await expect(win(page, id).locator(":focus").or(page.locator(`#${id}:focus`))).toHaveCount(1)
+test("every shortcut opens its window with the focus in it, and no other window goes away", async ({ page }) => {
+  const shortcuts = page.getByRole("navigation", { name: "Desktop" }).getByRole("link")
+  const tasks = page.getByRole("navigation", { name: "Open windows" }).getByRole("button")
+  await expect(shortcuts).toHaveCount(9)
+  let open = await tasks.count()
+  for (const one of await shortcuts.all()) {
+    const id = (await one.getAttribute("href"))?.replace("#", "")
+    await one.click()
+    await expect(page.locator(`#${id}`)).toHaveAttribute("data-active")
+    await expect(page.locator(`#${id}:focus, #${id} :focus`)).toHaveCount(1)
+    expect(await tasks.count()).toBeGreaterThanOrEqual(open)
+    open = await tasks.count()
   }
+  await expect(tasks).toHaveCount(9)
+  await expect(page).toHaveURL(/\/#notepad$/)
+})
+
+test("no link on the desktop leads away from it", async ({ page }) => {
+  await win(page, "notepad").evaluate((element) => ((element as HTMLElement).dataset.same = "yes"))
+  const links = page.locator("#main a[href], .icons a[href]")
+  for (const link of await links.all()) {
+    if ((await link.getAttribute("target")) === "_blank" || (await link.getAttribute("href"))?.startsWith("mailto:")) continue
+    await link.dispatchEvent("click")
+  }
+  await expect(win(page, "post")).toBeVisible()
+  await expect(win(page, "notepad")).toHaveAttribute("data-same", "yes")
+  for (const id of ["about", "pulls", "prompt", "blog"] as const) await expect(win(page, id)).not.toHaveAttribute("data-closed")
 })
 
 test("text keeps its distance from the edge of the box it is in", async ({ page }) => {

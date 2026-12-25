@@ -83,6 +83,8 @@ Markdown text.
 
 Drafts show only in `pnpm dev`. Remove the `draft` line to publish. A mistake in the header or file name stops the build with a message. Once a post is published, the blog is in the menus, and its window with the newest post is open at the start.
 
+On the desktop a post opens in a window, read from its own page, so that the other windows stay. On small screens, and in a new tab, it is a page.
+
 ## Windows
 
 Which windows are open, and in what order, is one list in `lib/desk.ts`. A window's place comes from `app/desk.css` until someone moves it, so "Tidy windows" only has to forget the moves, sizes and minimising. A new window needs its name in `WINDOW_IDS` there and its place in the stylesheet.

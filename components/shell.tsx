@@ -25,7 +25,7 @@ export default function Shell({ home = false, windows, open }: Props) {
           </ul>
         </nav>
       </header>
-      <Desktop portfolio={portfolio} windows={windows} open={open} />
+      <Desktop home={home} portfolio={portfolio} windows={windows} open={open} />
       <footer className="page-only footer">© 2026 Erkin Qarayev</footer>
     </div>
   )

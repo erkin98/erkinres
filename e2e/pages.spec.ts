@@ -81,11 +81,39 @@ test("prints the whole portfolio, whatever is open", async ({ page }) => {
   expect(await address).toMatch(/github\.com|attr\(href\)/)
 })
 
-test("the blog window leads to the newest post, and on to all of them", async ({ page }) => {
+test("on the desktop the blog is read in a window, and the others stay", async ({ page }) => {
+  await visit(page, "/#notepad")
+  await page.getByRole("textbox", { name: "Note" }).fill("not saved yet")
+  const title = win(page, "blog").getByRole("heading", { level: 3 }).getByRole("link")
+  const name = await title.innerText()
+  await title.click()
+  const post = win(page, "post")
+  await expect(post).toBeFocused()
+  await expect(post.getByRole("heading", { level: 1 })).toHaveText(name)
+  await post.getByRole("link", { name: "All posts" }).click()
+  await expect(post.getByRole("heading", { level: 1 })).toHaveText("Blog")
+  await post.getByRole("link", { name }).click()
+  await expect(post.getByRole("heading", { level: 1 })).toHaveText(name)
+  await expect(post.getByRole("link", { name: "Open in a new tab" })).toHaveAttribute("href", /^\/blog\/./)
+  await post.getByRole("link", { name: "Erkin Qarayev" }).click()
+  await expect(win(page, "about")).toBeFocused()
+  await expect(page.getByRole("textbox", { name: "Note" })).toHaveValue("not saved yet")
+})
+
+test("a page of the blog that cannot be loaded says so", async ({ page }) => {
+  await visit(page)
+  await page.route("**/blog", (route) => route.abort())
+  await win(page, "blog").getByRole("link", { name: "All posts" }).click()
+  await expect(win(page, "post")).toContainText("could not be loaded here")
+})
+
+test("the blog's own pages: from the newest post to all of them", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
   await visit(page)
   const title = win(page, "blog").getByRole("heading", { level: 3 }).getByRole("link")
   const name = await title.innerText()
   await title.click()
+  await expect(page).toHaveURL(/\/blog\/./)
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(name)
   await expect(page.getByRole("article")).toContainText("Erkin Qarayev")
   await expect(page.getByText("Draft", { exact: true })).toHaveCount(0)

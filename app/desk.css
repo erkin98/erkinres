@@ -508,6 +508,12 @@
     --height: 60rem;
   }
 
+  /* Among other windows it leaves their title bars in reach. */
+  #about ~ #post {
+    --top: 2.75rem;
+    --height: 39.5rem;
+  }
+
   #not-found {
     --left: 22rem;
     --top: 9rem;

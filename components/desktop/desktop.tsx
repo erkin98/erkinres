@@ -8,6 +8,7 @@ import Clock from "@/components/desktop/clock"
 import StartMenu, { type Entry } from "@/components/desktop/start-menu"
 import Window, { type WindowSpec } from "@/components/desktop/window"
 import Icon from "@/components/icon"
+import BlogPage from "@/components/programs/blog-page"
 import Notepad from "@/components/programs/notepad"
 import Prompt from "@/components/programs/prompt"
 import PullRequest from "@/components/programs/pull-request"
@@ -83,7 +84,19 @@ const pullWindow = (pr: Pull): WindowSpec => ({
   body: <PullRequest key={diffName(pr)} pr={pr} />,
 })
 
+type BlogLink = { href: string; name: string }
+
+const blogWindow = ({ href, name }: BlogLink): WindowSpec => ({
+  id: "post",
+  name,
+  icon: "blog",
+  title: name,
+  deskOnly: true,
+  body: <BlogPage key={href} href={href} />,
+})
+
 type Props = {
+  home: boolean
   /** Everything the portfolio has, including windows that are on another page. */
   portfolio: Entry[]
   /** The windows of this page. */
@@ -92,14 +105,15 @@ type Props = {
   open: WindowId[]
 }
 
-export default function Desktop({ portfolio, windows, open }: Props) {
+export default function Desktop({ home, portfolio, windows, open }: Props) {
   const ready = useReady()
   const [desk, setDesk] = useState<Desk>(() => startWith(open))
   const [pull, setPull] = useState<Pull>()
+  const [blogLink, setBlogLink] = useState<BlogLink>()
   const active = front(desk)
   // On small screens this is the reading order, and the prompt comes right after the pull requests.
   const at = windows.findIndex((spec) => spec.id === "pulls") + 1 || windows.length
-  const all = [...windows.slice(0, at), ...(pull ? [pullWindow(pull)] : []), ...PROGRAMS, ...windows.slice(at), ...games(desk)]
+  const all = [...windows.slice(0, at), ...(pull ? [pullWindow(pull)] : []), ...PROGRAMS, ...windows.slice(at), ...(blogLink ? [blogWindow(blogLink)] : []), ...games(desk)]
   const entries = (specs: WindowSpec[]): Entry[] => specs.map(({ id, name, icon }) => ({ id, name, icon, href: `#${id}` }))
 
   const showAndFocus = (id: string) => {
@@ -129,15 +143,26 @@ export default function Desktop({ portfolio, windows, open }: Props) {
   const newNote = () => showAndFocus("notepad")
   const hideAll = () => leave(minimiseAll)
 
-  /** A plain click on a pull request opens it here. With a key held down, or on a small screen, it goes to GitHub. */
-  const openPull = (event: MouseEvent) => {
-    const link = event.target instanceof Element ? event.target.closest("[data-pull]") : null
-    const pr = PULL_REQUESTS.find((one) => diffName(one) === link?.getAttribute("data-pull"))
-    if (!pr || !isDesk() || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  /**
+   * A plain click on a pull request or a page of the blog opens it here, and the other windows stay. With a key held
+   * down, or on a small screen, the browser follows the link.
+   */
+  const openHere = (event: MouseEvent) => {
+    const link = event.target instanceof Element ? event.target.closest("a") : null
+    if (!link || !isDesk() || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const pr = PULL_REQUESTS.find((one) => diffName(one) === link.getAttribute("data-pull"))
+    if (pr) {
+      // A new object each time, so that a change that could not be loaded is tried again.
+      setPull({ ...pr })
+      showAndFocus("pull")
+    } else if (home && !link.target && /^\/blog(\/|$)/.test(link.getAttribute("href") ?? "")) {
+      setBlogLink({ href: link.pathname, name: link.innerText.trim() })
+      showAndFocus("post")
+    } else if (home && link.getAttribute("href") === "/") {
+      // The author's name in a post leads home, which is here.
+      showAndFocus("about")
+    } else return
     event.preventDefault()
-    // A new object each time, so that a change that could not be loaded is tried again.
-    setPull({ ...pr })
-    showAndFocus("pull")
   }
 
   // A link to a window, or to something inside one, opens that window.
@@ -179,7 +204,7 @@ export default function Desktop({ portfolio, windows, open }: Props) {
         </ContextMenu.Portal>
       </ContextMenu.Root>
 
-      <main id="main" onClick={openPull}>
+      <main id="main" onClick={openHere}>
         {all.map((spec) => (
           <Window
             key={spec.id}

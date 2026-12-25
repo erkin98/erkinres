@@ -14,5 +14,5 @@ export const SECTIONS = {
 /** Every part of the portfolio with its address. No point sending readers to an empty blog. */
 export function portfolioEntries(home: boolean): Entry[] {
   const entries: Entry[] = Object.values(SECTIONS).map((entry) => ({ ...entry, href: `${home ? "" : "/"}#${entry.id}` }))
-  return getPosts().length > 0 ? [...entries, { id: "blog", name: "Blog", icon: "blog", href: "/blog" }] : entries
+  return getPosts().length > 0 ? [...entries, { id: "blog", name: "Blog", icon: "blog", href: home ? "#blog" : "/blog" }] : entries
 }
