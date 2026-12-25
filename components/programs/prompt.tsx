@@ -156,8 +156,9 @@ export default function Prompt() {
             className="screen sunk"
             tabIndex={-1}
             // As in a terminal, a click anywhere is a click on the command line, or on the question that is open,
-            // unless it selects text.
-            onClick={() => {
+            // unless it selects text. A click on a button of the question has been dealt with there.
+            onClick={(event) => {
+              if (event.target instanceof Element && event.target.closest("button")) return
               const question = screen.current?.querySelector<HTMLElement>("[data-no]")
               if (getSelection()?.isCollapsed) (question ?? input.current)?.focus()
             }}
