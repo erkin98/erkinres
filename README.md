@@ -35,7 +35,17 @@ pnpm start
 
 ## Checks
 
-`pnpm install` turns on a Git hook (`.githooks/pre-commit`) that runs the type check and the tests before every commit. `git commit --no-verify` skips it once. On GitHub, `.github/workflows/ci.yml` runs the same checks and the build for every pull request and for `main`.
+`pnpm install` turns on a Git hook (`.githooks/pre-commit`) that runs the type check and the tests before every commit. `git commit --no-verify` skips it once.
+
+The browser tests in `e2e` use the finished site as a visitor would, in Chromium, Firefox and WebKit:
+
+```bash
+pnpm exec playwright install   # once, to fetch the browsers
+pnpm build
+pnpm test:browser              # add --project=chromium for one browser
+```
+
+On GitHub, `.github/workflows/ci.yml` runs all of this for every pull request and for `main`.
 
 ## Project structure
 
@@ -45,6 +55,7 @@ components/desktop/     # The desktop: windows, Start menu, task bar, clock
 components/programs/    # Command prompt, pull request window, Notepad, Minesweeper and Paint
 components/content/     # What the portfolio windows show
 content/                # Blog posts, and the pull request diffs that the prompt and the pull request window show
+e2e/                    # Browser tests
 engine/                 # Builds public/engine from a pinned commit of minitui
 lib/                    # Portfolio text, window rules, the prompt's files, notes and the post reader
 ```
