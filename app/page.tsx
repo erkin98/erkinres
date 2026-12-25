@@ -1,40 +1,41 @@
-import Navigation from "@/components/navigation"
-import HeroSection from "@/components/hero-section"
-import StatsSection from "@/components/stats-section"
-import AboutSection from "@/components/about-section"
-import ExperienceSection from "@/components/experience-section"
-import ProjectsSection from "@/components/projects-section"
-import SkillsSection from "@/components/skills-section"
-import ChangelogSection from "@/components/changelog-section"
-import ContactSection from "@/components/contact-section"
-import Footer from "@/components/footer"
+import About from "@/components/content/about"
+import Contact from "@/components/content/contact"
+import Experience from "@/components/content/experience"
+import LatestPost from "@/components/content/latest-post"
+import Projects from "@/components/content/projects"
+import PullRequests from "@/components/content/pull-requests"
+import Skills from "@/components/content/skills"
+import type { WindowSpec } from "@/components/desktop/window"
+import Shell from "@/components/shell"
+import { PROJECTS } from "@/lib/content"
+import { SECTIONS } from "@/lib/portfolio"
+import { getPosts } from "@/lib/posts"
 
 export default function Page() {
-  return (
-    <div
-      style={{
-        minHeight: "100vh",
-        backgroundColor: "#0c1016",
-        backgroundImage:
-          "linear-gradient(rgba(45,212,200,.045) 1px,transparent 1px)," +
-          "linear-gradient(90deg,rgba(45,212,200,.045) 1px,transparent 1px)",
-        backgroundSize: "36px 36px",
-        color: "#dce6f0",
-        fontFamily: "var(--font-sans)",
-      }}
-    >
-      <Navigation />
-      <main id="main">
-        <HeroSection />
-        <StatsSection />
-        <AboutSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ChangelogSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
-  )
+  const [latest] = getPosts()
+  const blog: WindowSpec[] = latest
+    ? [{ id: "blog", name: "Blog", icon: "blog", title: "Blog", heading: true, body: <LatestPost post={latest} /> }]
+    : []
+  const windows: WindowSpec[] = [
+    { ...SECTIONS.about, title: "About", body: <About /> },
+    {
+      ...SECTIONS.pulls,
+      title: "Merged open-source pull requests",
+      heading: true,
+      body: <PullRequests />,
+    },
+    {
+      ...SECTIONS.projects,
+      title: "Projects",
+      heading: true,
+      body: <Projects />,
+      status: `${PROJECTS.length} projects. Select one to see how it works.`,
+    },
+    { ...SECTIONS.experience, title: "Experience", heading: true, body: <Experience /> },
+    { ...SECTIONS.skills, title: "Skills", heading: true, body: <Skills /> },
+    ...blog,
+    { ...SECTIONS.contact, title: "Contact", heading: true, body: <Contact /> },
+  ]
+
+  return <Shell home windows={windows} open={[...blog.map(({ id }) => id), "prompt", "pulls", "about"]} />
 }

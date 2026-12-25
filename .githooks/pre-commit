@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs before every commit. `pnpm install` turns it on, and `git commit --no-verify` skips it once.
+set -e
+
+# Leftover conflict markers and stray spaces. Saved diffs and the built engine have to stay as they are.
+git diff --cached --check -- . ':!content/pull-requests' ':!public/engine'
+
+pnpm typecheck
+pnpm test

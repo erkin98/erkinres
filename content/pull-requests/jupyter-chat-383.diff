@@ -1,0 +1,43 @@
+diff --git a/packages/jupyter-chat/src/types.ts b/packages/jupyter-chat/src/types.ts
+index 2033546f..8fdf2645 100644
+--- a/packages/jupyter-chat/src/types.ts
++++ b/packages/jupyter-chat/src/types.ts
+@@ -190,6 +190,10 @@ export interface INotebookAttachment {
+    * The local path of the notebook, relative to `ContentsManager.root_dir`.
+    */
+   value: string;
++  /**
++   * (optional) The MIME type of the attachment.
++   */
++  mimetype?: string;
+   /**
+    * (optional) A list of cells in the notebook.
+    */
+diff --git a/packages/jupyter-chat/src/widgets/chat-widget.tsx b/packages/jupyter-chat/src/widgets/chat-widget.tsx
+index f71a042b..64a671d2 100644
+--- a/packages/jupyter-chat/src/widgets/chat-widget.tsx
++++ b/packages/jupyter-chat/src/widgets/chat-widget.tsx
+@@ -339,6 +339,7 @@ export class ChatWidget extends ReactWidget {
+         const attachment: INotebookAttachment = {
+           type: 'notebook',
+           value: notebookPath,
++          mimetype: 'application/x-ipynb+json',
+           cells: validCells
+         };
+         const inputModel = this._getInputFromEvent(event);
+diff --git a/python/jupyterlab-chat/jupyterlab_chat/models.py b/python/jupyterlab-chat/jupyterlab_chat/models.py
+index d64a9513..233a0966 100644
+--- a/python/jupyterlab-chat/jupyterlab_chat/models.py
++++ b/python/jupyterlab-chat/jupyterlab_chat/models.py
+@@ -189,6 +189,11 @@ class NotebookAttachment:
+ 
+     type: Literal['notebook'] = 'notebook'
+ 
++    mimetype: Optional[str] = None
++    """
++    (optional) The mime type of the notebook. Defaults to `None`.
++    """
++
+     cells: Optional[list[NotebookAttachmentCell]] = None
+     """
+     (optional) A list of cells in the notebook.
