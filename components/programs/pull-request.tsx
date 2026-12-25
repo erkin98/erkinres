@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import ExternalLink from "@/components/external-link"
 import { diffName, type PullRequest as Pull, pullUrl } from "@/lib/content"
 import { type DiffFile, parseDiff } from "@/lib/diff"
 import { loadFiles } from "@/lib/files"
@@ -39,9 +40,9 @@ export default function PullRequest({ pr }: { pr: Pull }) {
             <Size {...pr} />
           </p>
         </div>
-        <a className="btn small" href={pullUrl(pr)}>
+        <ExternalLink className="btn small" href={pullUrl(pr)}>
           Open on GitHub
-        </a>
+        </ExternalLink>
       </div>
       <div role="region" aria-label="Changed code" tabIndex={0} className="sunk scroll diff">
         {files === "loading" ? (

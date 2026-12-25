@@ -1,5 +1,6 @@
 import { MenuButton, MenuItem, MenuRule, Submenu } from "@/components/desktop/menu"
 import type { WindowSpec } from "@/components/desktop/window"
+import ExternalLink from "@/components/external-link"
 import Icon from "@/components/icon"
 import { EMAIL, GITHUB, LINKEDIN } from "@/lib/content"
 
@@ -53,7 +54,7 @@ export default function StartMenu({ portfolio, programs, ready, onTidy, onMinimi
         <Submenu label="Links">
           {LINKS.map(({ name, href }) => (
             <MenuItem key={href} asChild>
-              <a href={href}>{name}</a>
+              {href.startsWith("http") ? <ExternalLink href={href}>{name}</ExternalLink> : <a href={href}>{name}</a>}
             </MenuItem>
           ))}
         </Submenu>

@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/external-link"
 import { diffName, PULL_REQUESTS, pullUrl } from "@/lib/content"
 
 const month = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })
@@ -22,9 +23,9 @@ export default function PullRequests() {
               <td className="num">#{pr.number}</td>
               <td className="change">
                 {/* On the desktop this opens a window with the change in it. */}
-                <a href={pullUrl(pr)} data-pull={diffName(pr)}>
+                <ExternalLink href={pullUrl(pr)} data-pull={diffName(pr)}>
                   {pr.text}
-                </a>
+                </ExternalLink>
               </td>
               <td className="date">
                 <time dateTime={pr.merged}>{month.format(new Date(pr.merged))}</time>

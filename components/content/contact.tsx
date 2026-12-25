@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/external-link"
 import Icon from "@/components/icon"
 import { EMAIL, GITHUB, LINKEDIN } from "@/lib/content"
 
@@ -9,12 +10,12 @@ export default function Contact() {
         <Icon name="contact" />
         {EMAIL}
       </a>
-      <a className="btn" href={GITHUB}>
+      <ExternalLink className="btn" href={GITHUB}>
         GitHub
-      </a>
-      <a className="btn" href={LINKEDIN}>
+      </ExternalLink>
+      <ExternalLink className="btn" href={LINKEDIN}>
         LinkedIn
-      </a>
+      </ExternalLink>
     </div>
   )
 }

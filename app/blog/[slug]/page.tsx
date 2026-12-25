@@ -36,13 +36,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function PostPage(props: Props) {
   const post = await findPost(props)
+  // Links to other sites open in a new tab, as they do elsewhere here.
+  const html = marked.parse(post.body, { async: false }).replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http')
   const body = (
     <>
       <article className="doc sunk scroll">
         <h1>{post.title}</h1>
         <PostMeta post={post} byline />
         {/* Posts are files in this repository, so their HTML is trusted. */}
-        <div className="prose" dangerouslySetInnerHTML={{ __html: marked.parse(post.body, { async: false }) }} />
+        <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
       </article>
       <p className="after">
         <a href="/blog" className="btn">

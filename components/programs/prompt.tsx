@@ -2,6 +2,7 @@
 
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react"
 import { useReady } from "@/components/client-hooks"
+import ExternalLink from "@/components/external-link"
 import { loadEngine } from "@/lib/engine"
 import type { Reply, Rule, Verdict } from "@/lib/engine-protocol"
 import { loadFiles } from "@/lib/files"
@@ -135,7 +136,7 @@ export default function Prompt() {
   return (
     <div className="prompt" onPointerEnter={warmUp} onPointerDown={warmUp} onFocus={warmUp}>
       <p className="intro">
-        Type a command: the <a href={SOURCE}>permission engine of minitui</a>, my terminal agent, allows it, asks first
+        Type a command: the <ExternalLink href={SOURCE}>permission engine of minitui</ExternalLink>, my terminal agent, allows it, asks first
         or refuses. In minitui, approved commands run in an OS sandbox.{" "}
         <strong>Nothing is executed here.</strong>
       </p>

@@ -38,11 +38,13 @@ test.describe("on a phone", () => {
     await expect(page.locator(".refused")).toBeInViewport({ ratio: 1 })
   })
 
-  test("a pull request leads to GitHub", async ({ page }) => {
-    await page.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }))
+  test("a pull request opens GitHub in a new tab", async ({ page, context }) => {
+    await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }))
     await visit(page)
+    const opened = page.waitForEvent("popup")
     await page.getByRole("link", { name: /pycrdt/ }).click()
-    await expect(page).toHaveURL("https://github.com/jupyterlab/jupyter-chat/pull/385")
+    await expect(await opened).toHaveURL("https://github.com/jupyterlab/jupyter-chat/pull/385")
+    await expect(win(page, "pulls")).toBeVisible()
   })
 })
 
@@ -89,6 +91,29 @@ test("the blog window leads to the newest post, and on to all of them", async ({
   await expect(page.getByText("Draft", { exact: true })).toHaveCount(0)
   await page.getByRole("link", { name: "All posts" }).click()
   await expect(page.getByRole("heading", { level: 2, name })).toBeVisible()
+})
+
+for (const path of ["/", "/blog/tuple-that-turned-into-none"]) {
+  test(`links to other sites open a new tab, and links within this one do not: ${path}`, async ({ page }) => {
+    await visit(page, path)
+    const links = await page.locator("a[href]").evaluateAll((all) =>
+      all.map((link) => ({ href: link.getAttribute("href") ?? "", newTab: link.getAttribute("target") === "_blank" })),
+    )
+    const outside = ({ href }: { href: string }) => /^https?:/.test(href)
+    expect(links.filter(outside).length).toBeGreaterThan(1)
+    expect(links.filter((link) => outside(link) !== link.newTab)).toEqual([])
+  })
+}
+
+test("the Start menu opens GitHub in a new tab", async ({ page, context }) => {
+  await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }))
+  await visit(page)
+  await page.getByRole("button", { name: "Start", exact: true }).click()
+  await page.getByRole("menuitem", { name: "Links" }).click()
+  const opened = page.waitForEvent("popup")
+  await page.getByRole("menuitem", { name: "GitHub" }).click()
+  await expect(await opened).toHaveURL("https://github.com/erkin98")
+  await expect(win(page, "about")).toBeVisible()
 })
 
 test("a wrong address says so and leads home", async ({ page }) => {

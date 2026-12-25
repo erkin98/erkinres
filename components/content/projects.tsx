@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/external-link"
 import ProjectFolders from "@/components/content/project-folders"
 import { type Project, PROJECTS } from "@/lib/content"
 
@@ -17,7 +18,7 @@ function Pane({ title, status, href, summary, details, tags }: Project) {
           </ul>
           {href && (
             <p>
-              <a href={href}>{href.replace("https://", "")}</a>
+              <ExternalLink href={href}>{href.replace("https://", "")}</ExternalLink>
             </p>
           )}
           {title === "minitui" && (
