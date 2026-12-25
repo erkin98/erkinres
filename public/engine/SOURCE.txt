@@ -1,0 +1,3 @@
+minitui permission engine
+https://github.com/erkin98/minitui/tree/a79e418ebc1462a6a699e224641be5025409f9e0/packages/exec/src/permission
+Built with engine/build.mjs from inputs 5677e441efc576ae95af82e6fae936101cf5aeeef323c915a9e13c895ca4e833

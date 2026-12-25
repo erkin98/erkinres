@@ -1,0 +1,125 @@
+/* Printing or saving as PDF: dark text on white, every window and fold open, screen-only controls gone. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    min-height: 0;
+    background: none;
+    font-size: 11pt;
+  }
+
+  .page-only,
+  .desk-only,
+  .hint,
+  .edge,
+  .sb,
+  .folders,
+  .after,
+  .btn svg,
+  #prompt,
+  [role='menu'] {
+    display: none !important;
+  }
+
+  main {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .win {
+    display: block;
+    margin: 0 0 10pt;
+    padding: 0;
+    border: 1px solid theme('colors.shade');
+    background: none;
+    box-shadow: none;
+  }
+
+  .tb {
+    min-height: 0;
+    padding: 3pt 8pt;
+    border-bottom: 1px solid theme('colors.shade');
+    background: none;
+    color: theme('colors.ink');
+  }
+
+  .wb {
+    padding: 8pt;
+  }
+
+  .sunk {
+    box-shadow: none;
+  }
+
+  .page,
+  .panes,
+  .doc {
+    margin: 0;
+    padding: 0;
+  }
+
+  .prs thead th {
+    box-shadow: none;
+  }
+
+  .panes > .pane {
+    display: block !important;
+  }
+
+  .panes > .pane + .pane {
+    margin-top: 12pt;
+  }
+
+  .prose pre {
+    border: 1px solid theme('colors.shade');
+    white-space: pre-wrap;
+  }
+
+  .btn {
+    min-height: 0;
+    padding: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+    font-weight: 400 !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  :is(.reach, .actions) a[href^='http']::after {
+    content: ' (' attr(href) ')';
+  }
+
+  a[href='#prompt'] {
+    display: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .tb {
+    break-after: avoid;
+  }
+
+  li,
+  tr,
+  .skills > div {
+    break-inside: avoid;
+  }
+
+  @supports selector(details::details-content) {
+    details::details-content {
+      content-visibility: visible;
+    }
+
+    details > summary {
+      display: none !important;
+    }
+  }
+}

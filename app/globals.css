@@ -3,144 +3,892 @@
 @tailwind utilities;
 
 @layer base {
+  /* Windows 98's standard colours, read from screenshots of it. Text greys are darker, to be readable. */
   :root {
-    --background: 220 20% 7%;
-    --foreground: 210 20% 90%;
-    --card: 220 18% 10%;
-    --card-foreground: 210 20% 90%;
-    --popover: 220 18% 10%;
-    --popover-foreground: 210 20% 90%;
-    --primary: 175 70% 50%;
-    --primary-foreground: 220 20% 7%;
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 210 20% 80%;
-    --muted: 220 15% 13%;
-    --muted-foreground: 215 15% 55%;
-    --accent: 175 70% 50%;
-    --accent-foreground: 220 20% 7%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 220 15% 18%;
-    --input: 220 15% 18%;
-    --ring: 175 70% 50%;
-    --chart-1: 175 70% 50%;
-    --chart-2: 200 60% 45%;
-    --chart-3: 160 50% 40%;
-    --chart-4: 30 80% 60%;
-    --chart-5: 340 70% 55%;
-    --radius: 0.75rem;
-    --sidebar-background: 220 18% 10%;
-    --sidebar-foreground: 210 20% 90%;
-    --sidebar-primary: 175 70% 50%;
-    --sidebar-primary-foreground: 220 20% 7%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 210 20% 80%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 175 70% 50%;
-  }
-}
+    color-scheme: light;
+    --desk: 0 128 128;
+    --face: 192 192 192;
+    --paper: 255 255 255;
+    --ink: 0 0 0;
+    --muted: 64 64 64;
+    --link: 0 0 160;
+    --accent: 0 0 128;
+    --accent-light: 16 132 208;
+    --idle: 96 96 96;
+    --idle-light: 128 128 128;
+    --note: 255 233 138;
+    --folder: 255 217 106;
+    --light: 255 255 255;
+    --glow: 223 223 223;
+    --shade: 128 128 128;
+    --edge: 0 0 0;
 
-@layer base {
-  * {
-    @apply border-border;
+    /* The four lines that make an edge: Windows 98's borders for windows, buttons and fields. */
+    --raised-window: inset -1px -1px rgb(var(--edge)), inset 1px 1px rgb(var(--glow)), inset -2px -2px rgb(var(--shade)),
+      inset 2px 2px rgb(var(--light));
+    --raised: inset -1px -1px rgb(var(--edge)), inset 1px 1px rgb(var(--light)), inset -2px -2px rgb(var(--shade)),
+      inset 2px 2px rgb(var(--glow));
+    --pressed: inset -1px -1px rgb(var(--light)), inset 1px 1px rgb(var(--edge)), inset -2px -2px rgb(var(--glow)),
+      inset 2px 2px rgb(var(--shade));
+    --sunken: inset -1px -1px rgb(var(--light)), inset 1px 1px rgb(var(--shade)), inset -2px -2px rgb(var(--glow)),
+      inset 2px 2px rgb(var(--edge));
+
+    /* Windows 98 draws an 18px title bar with 16 by 14 buttons and a 28px task bar, for 11px text. */
+    --title: 1.75rem;
+    --cap-w: 1.5rem;
+    --cap-h: 1.5rem;
+    --bar: 2.5rem;
   }
+
   body {
-    @apply bg-background text-foreground;
+    @apply min-h-screen bg-desk font-sans text-[0.9375rem] leading-normal text-ink;
+  }
+
+  a {
+    @apply text-link underline;
+    text-underline-offset: 2px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.ink');
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  overflow-x: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+@layer components {
+  .btn,
+  .cap,
+  .task {
+    @apply bg-face;
+    box-shadow: var(--raised);
   }
-}
 
-/* ── Command-center shell ─────────────────────────────────────────────
-   Appended block wins by source order (equal specificity to the token-derived
-   body rule above); it is not a cascade-layer trick. */
-body {
-  background-color: #0c1016;
-}
+  .btn:active:not([aria-disabled='true']),
+  .cap:active,
+  .task:active,
+  .tile:active,
+  .task[aria-pressed='true'],
+  .start[data-state='open'] {
+    box-shadow: var(--pressed);
+  }
 
-@keyframes blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
+  .sunk {
+    @apply bg-paper p-0.5;
+    box-shadow: var(--sunken);
+  }
 
-@keyframes pulseDot {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
+  .btn {
+    @apply inline-flex min-h-9 max-w-full cursor-pointer items-center justify-center gap-2 px-4 py-1.5 text-center text-ink no-underline;
+    overflow-wrap: anywhere;
+  }
 
-/* Corner brackets: top-left + bottom-right (hero terminal, featured project, contact) */
-.cc-corners { position: relative; }
-.cc-corners::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  width: 16px;
-  height: 16px;
-  border-top: 2px solid #2dd4c8;
-  border-left: 2px solid #2dd4c8;
-  border-radius: 2px 0 0 0;
-}
-.cc-corners::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  right: -1px;
-  width: 16px;
-  height: 16px;
-  border-bottom: 2px solid #2dd4c8;
-  border-right: 2px solid #2dd4c8;
-  border-radius: 0 0 2px 0;
-}
+  .btn[aria-disabled='true'] {
+    @apply cursor-default text-muted;
+    text-shadow: 1px 1px theme('colors.light');
+  }
 
-/* Top-left bracket only (the 4 stat cards) */
-.cc-corner-tl { position: relative; }
-.cc-corner-tl::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  width: 12px;
-  height: 12px;
-  border-top: 2px solid #2dd4c8;
-  border-left: 2px solid #2dd4c8;
-}
+  /* The default button of a dialog has a black line around it. */
+  .btn.primary {
+    @apply font-bold;
+    outline: 1px solid theme('colors.edge');
+  }
 
-/* Hover utilities — !important because an inline style attribute outranks a
-   class :hover rule in the cascade; these hosts set the same property inline. */
-.cc-navlink { padding: 4px 2px; }
-.cc-navlink:hover { color: #2dd4c8 !important; }
-.cc-card { transition: border-color 0.2s; }
-.cc-card:hover { border-color: rgba(45, 212, 200, 0.35) !important; }
-.cc-btn:hover { opacity: 0.88; }
-.cc-btn-ghost:hover { background: rgba(45, 212, 200, 0.08); }
-.cc-link:hover { color: #2dd4c8 !important; }
-.cc-detail-toggle { padding: 4px 0; }
-.cc-detail-toggle:hover { color: #dce6f0 !important; }
+  .btn.primary:focus-visible {
+    outline: 2px solid theme('colors.ink');
+  }
 
-/* Anchor targets clear the sticky status bar on scroll */
-#about,
-#experience,
-#projects,
-#skills,
-#changelog,
-#contact {
-  scroll-margin-top: 96px;
+  .btn.small {
+    @apply min-h-7 px-2 py-0.5 text-sm;
+  }
+
+  @media (pointer: coarse) {
+    .btn,
+    .btn.small {
+      @apply min-h-11;
+    }
+  }
+
+  /* Menu bar of the small-screen page */
+  .menubar {
+    @apply bg-face p-0.5 sm:px-2;
+    box-shadow: var(--raised-window);
+  }
+
+  .menubar ul {
+    @apply flex flex-wrap;
+  }
+
+  .menubar a {
+    @apply flex min-h-11 items-center whitespace-nowrap px-1.5 text-ink no-underline hover:bg-accent hover:text-light sm:px-2.5;
+  }
+
+  /* Windows */
+  main {
+    @apply mx-auto flex max-w-3xl flex-col gap-4 px-2 pb-6 pt-3;
+  }
+
+  .win {
+    @apply relative flex min-w-0 flex-col bg-face p-1 text-ink;
+    box-shadow: var(--raised-window);
+    overflow-wrap: anywhere;
+    scroll-margin: 0.75rem;
+  }
+
+  .win:focus-visible {
+    outline: none;
+  }
+
+  .tb {
+    @apply relative flex flex-none items-center gap-1 pl-1 pr-0.5 text-light;
+    min-height: var(--title);
+    background: linear-gradient(90deg, theme('colors.accent.DEFAULT'), theme('colors.accent.light'));
+  }
+
+  .tt {
+    @apply min-w-0 flex-1 px-0.5 font-bold leading-tight;
+  }
+
+  .hint:empty {
+    display: none;
+  }
+
+  /* Below the title bar, so that it never pushes the buttons out of it. */
+  .hint {
+    @apply absolute right-0 top-full z-10 bg-note px-1.5 text-sm text-ink;
+  }
+
+  .wb {
+    @apply min-h-0 flex-1 px-2.5 pb-3 pt-3 sm:px-3;
+  }
+
+  /* The bar under a whole window is for the desktop. On the page it would be far from what it talks about. */
+  .win > .sb {
+    display: none;
+  }
+
+  .sb {
+    @apply mt-1 flex-none px-2 py-0.5 text-sm text-muted;
+    box-shadow: inset -1px -1px rgb(var(--light)), inset 1px 1px rgb(var(--shade));
+  }
+
+  /* About */
+  .name {
+    @apply text-[2rem] font-bold leading-[1.1] tracking-tight;
+  }
+
+  .role {
+    @apply mb-2.5 mt-1.5 text-lg font-bold leading-snug;
+    text-wrap: balance;
+  }
+
+  .facts {
+    @apply mb-4 mt-3 px-3 py-2 sm:grid sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-4;
+  }
+
+  .facts div {
+    @apply sm:contents;
+  }
+
+  .facts dt {
+    @apply text-muted;
+  }
+
+  .facts dd {
+    @apply font-bold;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-2.5;
+  }
+
+  .actions .btn {
+    @apply flex-1 sm:flex-none;
+  }
+
+  .actions .primary {
+    @apply basis-full sm:basis-auto;
+  }
+
+  /* Pull requests: a table that turns into a list on phones. */
+  .prs {
+    @apply w-full border-collapse text-left;
+  }
+
+  .prs :is(th, td) {
+    @apply px-2 py-1 text-left align-top;
+  }
+
+  .prs thead th {
+    @apply whitespace-nowrap bg-face text-sm font-normal;
+    box-shadow: var(--raised);
+  }
+
+  .prs tbody tr + tr {
+    @apply border-t border-face;
+  }
+
+  .prs .date {
+    @apply whitespace-nowrap text-sm leading-6 text-muted;
+  }
+
+  .prs :is(.repo, .num) {
+    @apply font-mono text-sm leading-6 sm:whitespace-nowrap;
+  }
+
+  .prs a {
+    @apply block;
+  }
+
+  @media not all and (min-width: theme('screens.sm')) {
+    .prs thead {
+      @apply sr-only;
+    }
+
+    .prs tbody tr {
+      @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-2.5 px-2.5 py-2;
+    }
+
+    .prs tbody td {
+      @apply block p-0;
+    }
+
+    .prs .change {
+      @apply col-span-full row-start-2;
+    }
+
+    .prs .date {
+      @apply col-span-full row-start-3;
+    }
+  }
+
+  /* One pull request */
+  .pull {
+    @apply flex h-full flex-col gap-2;
+  }
+
+  .about-pull {
+    @apply flex items-start justify-between gap-3;
+  }
+
+  .about-pull .btn {
+    @apply flex-none;
+  }
+
+  .diff .note {
+    @apply p-2;
+  }
+
+  /* As wide as the longest line, so that the colours reach its end. */
+  .diff section {
+    @apply w-max min-w-full;
+  }
+
+  .diff section h4 {
+    @apply mb-0 border-b border-shade bg-face px-2 py-1 font-mono text-sm;
+  }
+
+  .diff pre {
+    @apply font-mono text-sm leading-snug;
+  }
+
+  .diff :is(ins, del, span) {
+    text-decoration: none;
+  }
+
+  .diff pre > * {
+    @apply block px-2;
+  }
+
+  .diff .added {
+    background: #d6f5d6;
+  }
+
+  .diff .removed {
+    background: #ffdede;
+  }
+
+  .diff .place {
+    @apply bg-face text-muted;
+  }
+
+  /* Projects: folders, and the chosen one's contents below them. */
+  .folders {
+    @apply grid gap-1 p-2 sm:grid-cols-5 sm:gap-1.5 sm:py-3;
+  }
+
+  .folders li {
+    @apply flex items-center justify-between gap-x-2.5 sm:flex-col sm:justify-start sm:text-center;
+  }
+
+  .pick {
+    @apply flex min-h-11 cursor-pointer items-center gap-2 p-0.5 text-left font-bold text-link no-underline sm:flex-col sm:gap-0.5 sm:text-center;
+  }
+
+  .pick span {
+    @apply px-1.5 underline;
+    text-underline-offset: 3px;
+  }
+
+  .pick:hover span {
+    text-decoration-thickness: 2px;
+  }
+
+  .pick[aria-pressed='true'] span,
+  .pick[aria-current] span {
+    @apply bg-accent text-light;
+  }
+
+  /* Without JavaScript the address chooses the pane, so the first folder must lose its highlight. */
+  .projects:has(.pane:target) .pick[aria-current] span {
+    @apply bg-transparent text-link;
+  }
+
+  .folder {
+    @apply size-8 sm:size-12;
+  }
+
+  .st {
+    @apply text-sm leading-6 text-muted;
+  }
+
+  .panes {
+    @apply mt-2 px-4 pb-4 pt-3;
+  }
+
+  /* Before JavaScript, or without it: the first project, or the one the address names. */
+  .panes:not([data-chosen]) > .pane + .pane,
+  .panes:not([data-chosen]):has(> .pane:target) > .pane:first-child:not(:target),
+  .panes[data-chosen] > .pane:not(.chosen) {
+    display: none;
+  }
+
+  .panes:not([data-chosen]) > .pane:target {
+    display: block;
+  }
+
+  .win h3 {
+    @apply text-xl font-bold leading-snug;
+  }
+
+  /* Titles of posts, as large to tap as they look. */
+  .win :is(h2, h3) > a {
+    @apply inline-block py-0.5;
+  }
+
+  .win h4 {
+    @apply mb-1 font-bold;
+  }
+
+  .tags li {
+    @apply border border-shade bg-face px-2 text-sm leading-[1.375rem];
+  }
+
+  .tags {
+    @apply my-3 flex flex-wrap gap-1.5;
+  }
+
+  .cols {
+    @apply grid content-start gap-x-8 gap-y-3.5 min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)];
+  }
+
+  .bullets {
+    @apply list-disc pl-[1.125rem];
+  }
+
+  .bullets > li + li {
+    @apply mt-2;
+  }
+
+  /* Experience */
+  .page {
+    @apply px-4 pb-5 pt-[1.125rem] sm:px-6 sm:pb-6 sm:pt-5;
+  }
+
+  .page .when {
+    @apply mb-2.5 mt-0.5 text-muted;
+  }
+
+  .page .bullets {
+    @apply mt-2;
+  }
+
+  details {
+    @apply mt-4;
+  }
+
+  details .bullets {
+    @apply mt-3;
+  }
+
+  summary {
+    @apply w-fit cursor-pointer list-none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    border: 0.3125rem solid transparent;
+    border-left-color: currentColor;
+    border-right-width: 0;
+  }
+
+  details[open] > summary::after {
+    border: 0.3125rem solid transparent;
+    border-top-color: currentColor;
+    border-bottom-width: 0;
+  }
+
+  /* Skills: dialog group boxes */
+  .skills {
+    @apply grid gap-[1.375rem] pt-3;
+  }
+
+  .skills > div {
+    @apply relative border border-shade px-3 pb-2.5 pt-[0.9375rem];
+    box-shadow:
+      1px 1px 0 theme('colors.light'),
+      inset 1px 1px 0 theme('colors.light');
+  }
+
+  .skills dt {
+    @apply absolute -top-[0.8125rem] left-2 bg-face px-1.5 font-bold;
+  }
+
+  .skills .note {
+    @apply text-muted;
+  }
+
+  /* Blog */
+  .meta {
+    @apply my-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-muted;
+  }
+
+  .draft {
+    @apply border border-ink bg-note px-2 text-sm font-bold text-ink;
+  }
+
+  .doc {
+    @apply px-4 pb-6 pt-5 sm:px-10 sm:pb-8 sm:pt-7;
+  }
+
+  .doc h1 {
+    @apply text-[1.75rem] font-bold leading-tight sm:text-[2.125rem];
+  }
+
+  .posts {
+    @apply mt-6;
+  }
+
+  .posts > li {
+    @apply border-t-2 border-face py-4 last:pb-0;
+  }
+
+  .posts h2 {
+    @apply text-xl font-bold leading-snug;
+  }
+
+  .after {
+    @apply mt-4;
+  }
+
+  /* Rendered Markdown in blog posts. */
+  .prose {
+    @apply mt-5 break-words;
+  }
+
+  .prose > * + * {
+    @apply mt-4;
+  }
+
+  .prose h2 {
+    @apply mt-8 text-[1.375rem] font-bold leading-snug;
+  }
+
+  .prose h3 {
+    @apply mt-6 text-[1.1875rem] font-bold leading-snug;
+  }
+
+  .prose h4 {
+    @apply mt-5 font-bold;
+  }
+
+  .prose ul {
+    @apply list-disc pl-6;
+  }
+
+  .prose ol {
+    @apply list-decimal pl-6;
+  }
+
+  .prose li + li,
+  .prose li > :is(ul, ol) {
+    @apply mt-1.5;
+  }
+
+  .prose a {
+    overflow-wrap: anywhere;
+  }
+
+  .prose blockquote {
+    @apply border-l-4 border-shade pl-4 text-muted;
+  }
+
+  .prose blockquote > * + * {
+    @apply mt-2;
+  }
+
+  .prose code {
+    @apply bg-face px-1 font-mono text-[0.9375rem];
+    font-variant-ligatures: none;
+  }
+
+  .prose pre {
+    @apply overflow-x-auto bg-face px-3 py-2.5 text-sm leading-[1.7];
+  }
+
+  .prose pre code {
+    @apply bg-transparent p-0 text-[1em];
+  }
+
+  .prose table {
+    @apply block w-fit max-w-full border-collapse overflow-x-auto;
+  }
+
+  .prose :is(th, td) {
+    @apply border border-shade px-2.5 py-1.5 text-left align-top;
+  }
+
+  .prose th {
+    @apply bg-face;
+  }
+
+  .prose img {
+    @apply h-auto max-w-full;
+  }
+
+  .prose hr {
+    @apply border-t-2 border-face;
+  }
+
+  /* Contact and the not-found dialog */
+  .reach {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .reach p {
+    @apply basis-full;
+  }
+
+  .reach .btn {
+    @apply flex-1 sm:flex-none;
+  }
+
+  .reach .primary {
+    @apply basis-full sm:basis-auto;
+  }
+
+  .dialog {
+    @apply flex flex-col items-center gap-3 px-2 py-4 text-center;
+  }
+
+  .dialog h1 {
+    @apply text-2xl font-bold;
+  }
+
+  /* Command prompt */
+  .prompt {
+    @apply flex h-full flex-col gap-2;
+  }
+
+  .examples {
+    @apply flex flex-wrap gap-1.5;
+  }
+
+  .examples .btn {
+    @apply font-mono;
+  }
+
+  .screen {
+    @apply min-h-48 flex-1 cursor-text overflow-y-auto bg-edge p-2 font-mono text-sm leading-snug text-face;
+    /* On a short phone the whole of it stays in view, so that an answer is seen. */
+    max-height: min(26rem, 100svh - 21rem);
+    font-variant-ligatures: none;
+  }
+
+  .screen li {
+    @apply mb-2;
+  }
+
+  .typed {
+    @apply text-light;
+  }
+
+  .screen pre {
+    @apply whitespace-pre-wrap font-mono;
+    overflow-wrap: anywhere;
+  }
+
+  .screen .allowed strong {
+    color: #7dff7d;
+  }
+
+  .screen .refused strong {
+    color: #ff9d9d;
+  }
+
+  .screen .ask strong {
+    @apply text-note;
+  }
+
+  .screen small {
+    @apply text-[0.8125rem];
+    color: #a8a8a8;
+  }
+
+  .ask {
+    @apply my-1;
+  }
+
+  .ask .btn {
+    @apply mr-1.5 mt-1.5 font-sans;
+  }
+
+  .ask .btn:focus-visible,
+  .screen a:focus-visible {
+    outline-color: theme('colors.note');
+  }
+
+  .line {
+    @apply flex gap-1.5;
+  }
+
+  .line input {
+    @apply min-w-0 flex-1 bg-transparent text-light outline-none placeholder:text-[#a8a8a8];
+    caret-color: theme('colors.light');
+  }
+
+  /* No prompt while a command is being answered. It keeps its place, and the focus. */
+  .line[data-busy] {
+    opacity: 0;
+  }
+
+  @media (pointer: coarse) {
+    /* Safari on phones zooms in on smaller fields. */
+    .line input {
+      @apply text-base;
+    }
+
+    .cols a,
+    .meta a,
+    .win :is(h2, h3) > a {
+      @apply inline-block py-2.5;
+    }
+  }
+
+  .line:focus-within {
+    outline: 1px dotted theme('colors.face');
+    outline-offset: 2px;
+  }
+
+  .btn[aria-pressed='true'] {
+    box-shadow: var(--pressed);
+  }
+
+  /* Minesweeper */
+  .mines {
+    @apply flex h-full flex-col items-center gap-2;
+  }
+
+  .mines .sb {
+    @apply mt-auto w-full;
+  }
+
+  .score {
+    @apply flex w-[16rem] items-center justify-between bg-face p-1.5;
+  }
+
+  .score p {
+    @apply flex;
+  }
+
+  .digits {
+    @apply bg-edge px-1 font-mono text-xl leading-tight;
+    color: #ff5a5a;
+  }
+
+  .field-of-mines {
+    @apply bg-shade;
+  }
+
+  .field-of-mines > div {
+    @apply flex;
+  }
+
+  .field-of-mines button {
+    @apply grid h-7 w-7 cursor-default select-none place-items-center text-xl font-bold leading-none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .field-of-mines svg {
+    @apply size-5;
+  }
+
+  .tile {
+    @apply bg-face;
+    box-shadow: var(--raised);
+  }
+
+  .ground {
+    @apply border-l border-t border-shade bg-face;
+  }
+
+  .hit {
+    background: #ff5a5a;
+  }
+
+  .field-of-mines button:focus-visible {
+    @apply relative z-10;
+    outline-offset: -3px;
+  }
+
+  /* Paint */
+  .paint {
+    @apply flex h-full flex-col gap-2;
+  }
+
+  .tools,
+  .colours {
+    @apply flex flex-none flex-wrap gap-1.5;
+  }
+
+  .paper {
+    @apply bg-shade;
+  }
+
+  .paper canvas {
+    @apply h-[18.75rem] w-[30rem] max-w-none cursor-crosshair;
+    image-rendering: pixelated;
+    touch-action: none;
+  }
+
+  .colours button {
+    @apply size-7;
+    box-shadow: var(--sunken);
+  }
+
+  .colours button[aria-pressed='true'] {
+    outline: 2px solid theme('colors.ink');
+    outline-offset: 1px;
+  }
+
+  .colours button:focus-visible {
+    outline: 2px dashed theme('colors.accent.DEFAULT');
+    outline-offset: 2px;
+  }
+
+  .notepad {
+    @apply flex h-full flex-col;
+  }
+
+  .notepad textarea {
+    @apply min-h-0 flex-1 resize-none p-2 font-mono text-[0.9375rem] leading-snug outline-none;
+  }
+
+  .menurow {
+    @apply flex;
+  }
+
+  .menubtn {
+    @apply min-h-7 px-2 data-[state=open]:bg-accent data-[state=open]:text-light hover:bg-accent hover:text-light;
+  }
+
+  .askbar {
+    @apply mb-1 flex flex-wrap items-center gap-2 bg-note px-2 py-1.5;
+  }
+
+  .field {
+    @apply bg-paper px-2 py-1;
+    box-shadow: var(--sunken);
+  }
+
+  /* Menus */
+  .menu {
+    @apply z-[80] min-w-40 bg-face p-[3px] text-ink;
+    box-shadow: var(--raised-window);
+    max-width: calc(100vw - 1rem);
+  }
+
+  .item {
+    @apply flex min-h-7 cursor-default select-none items-center gap-2 px-5 py-0.5 text-ink no-underline outline-none;
+  }
+
+  .item[data-highlighted],
+  .item[data-state='open'] {
+    @apply bg-accent text-light;
+  }
+
+  .item[data-disabled] {
+    @apply text-muted;
+    text-shadow: 1px 1px theme('colors.light');
+  }
+
+  .item.more::after {
+    content: '';
+    @apply -mr-3 ml-auto;
+    border: 0.25rem solid transparent;
+    border-left-color: currentColor;
+    border-right-width: 0;
+  }
+
+  .rule {
+    @apply mx-0.5 my-1 h-0.5 border-b border-t border-b-light border-t-shade;
+  }
+
+  @media (pointer: coarse) {
+    .item,
+    .menubtn {
+      @apply min-h-11;
+    }
+  }
+
+  .footer {
+    @apply px-4 pb-4 text-center text-sm text-light;
+  }
+
+  .desk-only,
+  .print-only {
+    display: none;
+  }
+
+  /* On the other pages the prompt would only follow what the reader came for. */
+  .single #prompt {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    #prompt,
+    a[href$='#prompt'] {
+      display: none;
+    }
+  }
 }

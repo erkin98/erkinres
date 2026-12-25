@@ -1,28 +1,37 @@
 import type { Metadata, Viewport } from 'next'
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import { Arimo, PT_Mono } from 'next/font/google'
+
+import { PULL_REQUESTS, ROLE } from '@/lib/content'
 
 import './globals.css'
+// After globals.css, so that they win.
+import './desk.css'
+import './print.css'
 
-const spaceGrotesk = Space_Grotesk({
+// The same letter widths as Arial.
+const sans = Arimo({
   subsets: ['latin'],
   variable: '--font-sans',
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const mono = PT_Mono({
   subsets: ['latin'],
+  weight: '400',
   variable: '--font-mono',
 })
 
 export const metadata: Metadata = {
-  title: 'Erkin Qarayev | Software Engineer',
+  metadataBase: new URL('https://erkinres.netlify.app'),
+  title: { default: 'Erkin Qarayev | Software Engineer', template: '%s | Erkin Qarayev' },
   description:
-    'Portfolio of Erkin Qarayev — Software Engineer building a JupyterLab-based analytics platform and notebook-native LLM tooling (a LangGraph agent, MCP), with merged contributions to JupyterLab and Jupyter-AI.',
+    `${ROLE}. ${PULL_REQUESTS.length} merged pull requests in Jupyter projects. Open to remote roles.`,
+  twitter: { card: 'summary_large_image' },
+  openGraph: { type: 'website' },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0d1117',
-  width: 'device-width',
-  initialScale: 1,
+  themeColor: '#c0c0c0',
+  colorScheme: 'light',
 }
 
 export default function RootLayout({
@@ -31,11 +40,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[90] focus:bg-accent focus:px-4 focus:py-2 focus:font-bold focus:text-light"
         >
           Skip to main content
         </a>
