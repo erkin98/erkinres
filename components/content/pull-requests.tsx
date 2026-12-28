@@ -6,7 +6,7 @@ const month = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric"
 export default function PullRequests() {
   return (
     <div className="sunk scroll">
-      <table className="prs">
+      <table className="rows">
         <caption className="sr-only">Merged open-source pull requests</caption>
         <thead>
           <tr>

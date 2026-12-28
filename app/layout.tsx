@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Arimo, PT_Mono } from 'next/font/google'
 
-import { PULL_REQUESTS, ROLE } from '@/lib/content'
+import { LOOKING_FOR, PULL_REQUESTS, ROLE } from '@/lib/content'
 
 import './globals.css'
 // After globals.css, so that they win.
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://erkinres.netlify.app'),
   title: { default: 'Erkin Qarayev | Software Engineer', template: '%s | Erkin Qarayev' },
   description:
-    `${ROLE}. ${PULL_REQUESTS.length} merged pull requests in Jupyter projects. Open to remote roles.`,
+    `${ROLE}. ${PULL_REQUESTS.length} merged pull requests in Jupyter projects. ${LOOKING_FOR}`,
   twitter: { card: 'summary_large_image' },
   openGraph: { type: 'website' },
 }

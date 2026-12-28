@@ -39,17 +39,29 @@ const ICONS = {
       <path className="stroke-ink" d="M5 1.5v4M8 1.5v4M11 1.5v4M4.5 8.5h7M4.5 11.5h5" />
     </>
   ),
+  book: (
+    <>
+      <path className="fill-paper stroke-ink" d="M8 4.500C6 3 4 3 1.500 3.500v9C4 12 6 12 8 13.500c2-1.500 4-1.500 6.500-1v-9C12 3 10 3 8 4.500z" />
+      <path className="stroke-ink" d="M8 4.500v9" />
+    </>
+  ),
+  "closed-book": (
+    <>
+      <path className="fill-accent stroke-ink" d="M2.500 2.500h11v11h-11z" />
+      <path className="stroke-light" d="M5 3v10" />
+    </>
+  ),
+  topic: (
+    <>
+      <path className="fill-paper stroke-ink" d="M3 1.500h7l3.500 3.500v9.500H3z" />
+      <path className="fill-none stroke-ink" d="M6.500 7c0-2 3.500-2 3.500 0 0 1.200-1.750 1.200-1.750 3" />
+      <path className="fill-ink" d="M7.750 11h1v1h-1z" />
+    </>
+  ),
   contact: (
     <>
       <path className="fill-paper stroke-ink" d="M1.5 3.5h13v9h-13z" />
       <path className="fill-none stroke-ink" d="M1.5 3.5 8 9l6.5-5.5" />
-    </>
-  ),
-  prompt: (
-    <>
-      <path className="fill-face stroke-ink" d="M.5 1.5h15v13H.5z" />
-      <path className="fill-ink" d="M2 4h12v9H2z" />
-      <path className="fill-none stroke-light" d="m3.500 6 2.500 2-2.500 2M8 10.500h4" />
     </>
   ),
   notepad: (

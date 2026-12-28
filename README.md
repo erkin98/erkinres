@@ -2,14 +2,13 @@
 
 The portfolio of Erkin Qarayev, a software engineer. Live at <https://erkinres.netlify.app>. Built with Next.js 16 and React 19.
 
-On larger screens the site is a working desktop in the style of Windows 98: windows, a Start menu, a task bar and shortcuts. The portfolio is in its windows, and its command prompt runs the real permission engine of [minitui](https://github.com/erkin98/minitui) in the browser. Smaller screens, printers, search engines and readers without JavaScript get the same portfolio as an ordinary page.
+On larger screens the site is a working desktop in the style of Windows 98: windows, a Start menu, a task bar and shortcuts. The portfolio is in its windows. Smaller screens, printers, search engines and readers without JavaScript get the same portfolio as an ordinary page.
 
 ## Tech stack
 
 - **Framework:** Next.js 16 (Turbopack)
 - **UI:** React 19, Tailwind CSS 3 with colour tokens in `app/globals.css`, Radix menus
 - **Fonts:** Arimo and PT Mono
-- **Command prompt:** minitui's permission engine in a web worker, with its bash parser as WebAssembly
 - **Blog:** Markdown files rendered with marked
 - **Language:** TypeScript
 
@@ -52,17 +51,16 @@ On GitHub, `.github/workflows/ci.yml` runs all of this for every pull request an
 ```
 app/                    # Pages, share image, and the styles: globals.css, desk.css for the desktop, print.css
 components/desktop/     # The desktop: windows, Start menu, task bar, clock
-components/programs/    # Command prompt, pull request window, Notepad, Minesweeper and Paint
+components/programs/    # Pull request window, Notepad, Minesweeper and Paint
 components/content/     # What the portfolio windows show
-content/                # Blog posts, and the pull request diffs that the prompt and the pull request window show
+content/                # Blog posts, and the pull request diffs that their window shows
 e2e/                    # Browser tests
-engine/                 # Builds public/engine from a pinned commit of minitui
-lib/                    # Portfolio text, window rules, the prompt's files, notes and the post reader
+lib/                    # Portfolio text, window rules, notes and the post reader
 ```
 
 ## Editing the portfolio
 
-Projects, experience, skills and pull requests are lists in `lib/content.ts`. The introduction is in `components/content/about.tsx`, with a plain-text copy for the prompt in `lib/portfolio-files.ts`.
+Projects, experience, skills and pull requests are lists in `lib/content.ts`. The introduction is in `components/content/about.tsx`. The CV is `public/Erkin_Qarayev_CV.pdf`; replace the file to update it.
 
 To add a pull request, add a line to `PULL_REQUESTS` with the date and size GitHub shows. To show its code on the desktop, save `https://github.com/<org>/<repo>/pull/<number>.diff` as `content/pull-requests/<repo>-<number>.diff`, then run `pnpm test`.
 
@@ -81,27 +79,19 @@ draft: true
 Markdown text.
 ```
 
-Drafts show only in `pnpm dev`. Remove the `draft` line to publish. A mistake in the header or file name stops the build with a message. Once a post is published, the blog is in the menus, and its window with the newest post is open at the start.
+Drafts show only in `pnpm dev`. Remove the `draft` line to publish. A mistake in the header or file name stops the build with a message. Once a post is published, the blog is in the menus, and its window, with the newest post, is open at the start.
+
+On the desktop the Blog window is a help book: the posts and their sections (`##` headings) on the left, the text on the right. Each has an address such as `/#post-<address>`, so Back works. The text is part of the home page. On small screens there is a list instead, and a post has a page of its own.
 
 ## Windows
 
 Which windows are open, and in what order, is one list in `lib/desk.ts`. A window's place comes from `app/desk.css` until someone moves it, so "Tidy windows" only has to forget the moves, sizes and minimising. A new window needs its name in `WINDOW_IDS` there and its place in the stylesheet.
 
-The page is a desktop from 1200 by 580 pixels, the smallest size at which the opening windows fit without covering each other. The Blog window gets the height that is left, always enough for its title. Below 1279 pixels wide the pull request list leaves out its dates. The condition is in `lib/desk-media.ts` and `app/desk.css`, and a test keeps the two equal.
+The page is a desktop from 1200 by 580 pixels, the smallest size at which the opening windows fit without covering each other. Below 1279 pixels wide the pull request list leaves out its dates. The condition is in `lib/desk-media.ts` and `app/desk.css`, and a test keeps the two equal.
 
 ## Pull requests
 
 On the desktop, a pull request opens in a window with its change, read from `content/pull-requests`. GitHub does not let other sites show its pages. A change without a saved diff there gets its size and a link. With Ctrl or ⌘ held down, on small screens and without JavaScript, the links go to GitHub. A test compares every saved diff with the size in `lib/content.ts`, copied from GitHub.
-
-## Command prompt
-
-The engine decides about every command, and nothing is ever run. `ls`, `cat`, `cd`, `pwd`, `echo` and `whoami` only read the portfolio, which `/files.json` holds as text files. `lib/starting-rules.ts` allows the exact commands that read those files; everything else, `echo` included, asks or is refused. The engine loads when the pointer or the focus comes near.
-
-Its source is not changed. `engine/shims` replaces the few Node modules it uses, and `engine/worker.ts` passes commands in and verdicts out. An engine that cannot load its grammar refuses everything, so the worker first proves that it can read a command; if it cannot, the prompt says so and shows no verdict. A test fails when the built engine is older than these files. To rebuild it from a checkout of minitui, run `pnpm install` there first, then:
-
-```bash
-node engine/build.mjs ../minitui
-```
 
 ## Minesweeper and Paint
 

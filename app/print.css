@@ -18,7 +18,7 @@
   .folders,
   .after,
   .btn svg,
-  #prompt,
+  .book,
   [role='menu'] {
     display: none !important;
   }
@@ -61,7 +61,7 @@
     padding: 0;
   }
 
-  .prs thead th {
+  .rows thead th {
     box-shadow: none;
   }
 
@@ -91,12 +91,13 @@
     display: block;
   }
 
-  :is(.reach, .actions) a[href^='http']::after {
-    content: ' (' attr(href) ')';
+  /* The list of posts, also while one of them is being read. */
+  .book[data-reading] + .sunk {
+    display: block;
   }
 
-  a[href='#prompt'] {
-    display: none;
+  :is(.reach, .actions) a[href^='http']::after {
+    content: ' (' attr(href) ')';
   }
 
   h1,

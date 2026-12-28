@@ -44,3 +44,15 @@ export function useHashTarget(show: (id: string) => void) {
     }
   }, [])
 }
+
+/** Calls `act` when the desktop turns into an ordinary page, as it does when the visitor zooms in. */
+export function useLeaveDesk(act: () => void) {
+  const onLeave = useEffectEvent(act)
+
+  useEffect(() => {
+    const media = matchMedia(DESK)
+    const onChange = () => !media.matches && onLeave()
+    media.addEventListener("change", onChange)
+    return () => media.removeEventListener("change", onChange)
+  }, [])
+}

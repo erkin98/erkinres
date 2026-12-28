@@ -9,7 +9,7 @@ export const shortcut = (page: Page, name: string) =>
 /** Opens a page and waits until React runs it. */
 export async function visit(page: Page, path = "/") {
   await page.goto(path)
-  await expect(page.locator("#start, #command").first()).toBeEnabled()
+  await expect(page.locator("#start")).toBeEnabled()
 }
 
 export async function box(locator: Locator) {

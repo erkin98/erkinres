@@ -1,39 +1,10 @@
 # Third-party notices
 
-`public/engine` is built by `engine/build.mjs` from these projects.
-
-| Part | Licence |
-|-|-|
-| [minitui](https://github.com/erkin98/minitui) permission engine, commit `a79e418` | Apache-2.0 |
-| [web-tree-sitter](https://github.com/tree-sitter/tree-sitter) 0.25.10 | MIT, Copyright (c) 2018 Max Brunsfeld |
-| [tree-sitter-bash](https://github.com/tree-sitter/tree-sitter-bash) 0.25.1 | MIT, Copyright (c) 2017 Max Brunsfeld |
-| [path-browserify](https://github.com/browserify/path-browserify), in `engine/shims` | MIT, Copyright (c) 2013 James Halliday |
-
 The diffs in `content/pull-requests` are from JupyterLab, jupyter-chat and jupyter-ai-jupyternaut, BSD-3-Clause,
 Copyright (c) Project Jupyter Contributors.
 
 The desktop is styled after Windows 98. It contains no Microsoft code, fonts, icons or logos, and is not affiliated
 with Microsoft.
-
-## MIT licence text
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
 ## BSD 3-Clause licence text
 

@@ -21,11 +21,6 @@ function Pane({ title, status, href, summary, details, tags }: Project) {
               <ExternalLink href={href}>{href.replace("https://", "")}</ExternalLink>
             </p>
           )}
-          {title === "minitui" && (
-            <p className="mt-2">
-              <a href="#prompt">Try its permission engine</a>
-            </p>
-          )}
         </div>
         <div>
           <h4>How it works</h4>

@@ -1,4 +1,7 @@
 export const ROLE = "Software Engineer: JupyterLab extensions and LLM agent tooling"
+export const LOOKING_FOR = "Open to remote software and AI/LLM engineering roles."
+/** The full-stack one, in `public`. */
+export const CV = "/Erkin_Qarayev_CV.pdf"
 export const EMAIL = "erkinqara@proton.me"
 export const GITHUB = "https://github.com/erkin98"
 export const LINKEDIN = "https://linkedin.com/in/garayev"
@@ -19,7 +22,7 @@ export type PullRequest = (typeof PULL_REQUESTS)[number]
 
 export const pullUrl = ({ org, repo, number }: PullRequest) => `https://github.com/${org}/${repo}/pull/${number}`
 
-/** Where its change is saved: in `content`, and among the files that the command prompt reads. */
+/** Where its change is saved, in `content`. */
 export const diffName = ({ repo, number }: PullRequest) => `pull-requests/${repo}-${number}.diff`
 
 export type Project = {
@@ -76,14 +79,14 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "PanelBoom",
-    status: "Internal tool",
-    summary: "Turns Figma mockups into working Panel dashboards in Python, without hand-coding.",
+    status: "Built at Gain Theory",
+    summary: "An AI tool built on MCP that turns Figma mockups into working Panel dashboards in Python, without hand-coding.",
     details: [
       "Two Python FastMCP servers translating Figma designs into Panel code",
       "A Next.js and Flask web app driving the conversion",
       "Driven from Claude Code and Cursor",
     ],
-    tags: ["FastMCP", "Figma", "Panel", "Flask"],
+    tags: ["MCP", "FastMCP", "Figma", "Panel", "Flask"],
   },
   {
     title: "diffuseai",
@@ -103,7 +106,7 @@ export const PROJECTS: Project[] = [
 export const HIGHLIGHTS = [
   "Diagnosed and fixed a platform-wide freeze. Blocking kernel calls were stalling the async event loop, so I moved kernel traffic onto the kernel’s IOPub channel to unblock concurrent users.",
   "Primary author of the platform’s full-stack JupyterLab extension: custom file browser, from-scratch React/TypeScript widget library over Ant Design and AG Grid, module-federation app-shell, and Python/Tornado backend. Maintained across two major version upgrades.",
-  "Built Datanout, the notebook-native LLM assistant described under Projects.",
+  "Built two AI tools described under Projects: Datanout, a notebook-native LLM assistant, and PanelBoom, which turns Figma mockups into dashboards.",
   "Sole-authored two internal developer tools: a JupyterLab diagnostics extension that files privacy-redacted Jira tickets, and a Python Redmine toolkit with a CLI, a TUI and an MCP server (506 tests).",
   "Owned the platform’s test automation: Selenium and Playwright end-to-end tests plus a pytest suite, run on every push through CI.",
 ]
