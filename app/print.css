@@ -18,7 +18,6 @@
   .folders,
   .after,
   .btn svg,
-  #prompt,
   .book,
   [role='menu'] {
     display: none !important;
@@ -99,10 +98,6 @@
 
   :is(.reach, .actions) a[href^='http']::after {
     content: ' (' attr(href) ')';
-  }
-
-  a[href='#prompt'] {
-    display: none;
   }
 
   h1,

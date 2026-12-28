@@ -17,7 +17,6 @@ for (const [width, height] of [[1200, 580], [1280, 720], [1920, 1080]] as const)
     await expect(page.getByRole("link", { name: /^Email/ })).toBeInViewport({ ratio: 1 })
     await expect(win(page, "pulls").locator("tbody tr").last(), "all pull requests without scrolling").toBeInViewport({ ratio: 0.9 })
     await expect(win(page, "blog").getByRole("heading", { level: 3 })).toBeInViewport({ ratio: 1 })
-    await expect(win(page, "prompt")).toBeHidden()
   })
 }
 
@@ -91,7 +90,7 @@ test("a double click on the title bar maximises, and restores", async ({ page })
 test("every shortcut opens its window with the focus in it, and no other window goes away", async ({ page }) => {
   const shortcuts = page.getByRole("navigation", { name: "Desktop" }).getByRole("link")
   const tasks = page.getByRole("navigation", { name: "Open windows" }).getByRole("button")
-  await expect(shortcuts).toHaveCount(9)
+  await expect(shortcuts).toHaveCount(8)
   let open = await tasks.count()
   for (const one of await shortcuts.all()) {
     const id = (await one.getAttribute("href"))?.replace("#", "")
@@ -101,7 +100,7 @@ test("every shortcut opens its window with the focus in it, and no other window 
     expect(await tasks.count()).toBeGreaterThanOrEqual(open)
     open = await tasks.count()
   }
-  await expect(tasks).toHaveCount(9)
+  await expect(tasks).toHaveCount(8)
   await expect(page).toHaveURL(/\/#notepad$/)
 })
 
@@ -119,8 +118,8 @@ test("no link on the desktop leads away from it", async ({ page }) => {
 })
 
 test("text keeps its distance from the edge of the box it is in", async ({ page }) => {
-  for (const name of ["Command prompt", "Projects", "Experience", "Skills", "Contact"]) await shortcut(page, name).click()
-  for (const id of ["about", "pulls", "prompt", "blog", "projects", "experience", "skills", "contact"] as const) {
+  for (const name of ["Projects", "Experience", "Skills", "Contact"]) await shortcut(page, name).click()
+  for (const id of ["about", "pulls", "blog", "projects", "experience", "skills", "contact"] as const) {
     const inset = await win(page, id).locator(".wb").evaluate((body) => {
       const texts = document.createTreeWalker(body, NodeFilter.SHOW_TEXT)
       const insets: number[] = []

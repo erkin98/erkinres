@@ -29,15 +29,6 @@ test.describe("on a phone", () => {
     await expect(page.locator("[data-maximised]")).toHaveCount(0)
   })
 
-  test("the prompt's answer is in view", async ({ page }) => {
-    await visit(page, "/#prompt")
-    for (const name of ["ls", "cat about.txt", "rm -rf ~"]) {
-      await page.getByRole("button", { name, exact: true }).click()
-      await expect(page.getByRole("log").getByRole("listitem").last()).toContainText(/Allowed|Refused/)
-    }
-    await expect(page.locator(".refused")).toBeInViewport({ ratio: 1 })
-  })
-
   test("a pull request opens GitHub in a new tab", async ({ page, context }) => {
     await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }))
     await visit(page)
@@ -62,7 +53,7 @@ test.describe("without JavaScript", () => {
   test("everything is there except what needs it", async ({ page }) => {
     await page.goto("/")
     for (const id of ["about", "pulls", "projects", "experience", "skills", "blog", "contact"] as const) await expect(win(page, id)).toBeVisible()
-    for (const id of ["prompt", "notepad"] as const) await expect(win(page, id)).toBeHidden()
+    await expect(win(page, "notepad")).toBeHidden()
     await page.getByRole("link", { name: "Datanout" }).first().click()
     await expect(page.getByRole("heading", { name: "Datanout" })).toBeVisible()
   })
@@ -73,7 +64,7 @@ test("prints the whole portfolio, whatever is open", async ({ page }) => {
   await page.getByRole("button", { name: "Close Pull requests" }).click()
   await page.emulateMedia({ media: "print" })
   for (const id of ["about", "pulls", "projects", "experience", "skills", "blog", "contact"] as const) await expect(win(page, id)).toBeVisible()
-  for (const id of ["prompt", "notepad"] as const) await expect(win(page, id)).toBeHidden()
+  await expect(win(page, "notepad")).toBeHidden()
   await expect(win(page, "projects").locator("article:visible")).toHaveCount(5)
   await expect(win(page, "experience").locator("li:visible")).toHaveCount(9)
   await expect(win(page, "about").getByText(/Email .+@/)).toBeVisible()

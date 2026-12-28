@@ -1,6 +1,6 @@
 /** Every window there is. Their places are in `app/desk.css`, under the same names. */
 export const WINDOW_IDS = [
-  "about", "pulls", "pull", "prompt", "projects", "experience", "skills", "blog", "contact", "notepad", "mines", "paint",
+  "about", "pulls", "pull", "projects", "experience", "skills", "blog", "contact", "notepad", "mines", "paint",
   "posts", "post", "not-found",
 ] as const
 export type WindowId = (typeof WINDOW_IDS)[number]

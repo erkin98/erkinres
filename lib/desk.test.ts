@@ -49,6 +49,6 @@ test("each edge moves alone, and the far side stays put at the smallest size", (
 test("every window that the stylesheets place or hide is a real one", () => {
   const css = ["desk.css", "globals.css", "print.css"].map((name) => readFileSync(new URL(`../app/${name}`, import.meta.url), "utf8")).join("\n")
   const named = [...css.matchAll(/^[^:;{}]*#[a-z].*[{,]$/gm)].flatMap(([line]) => [...line.matchAll(/#([a-z][a-z-]*)/g)].map((match) => match[1]))
-  assert.ok(named.includes("prompt"))
+  assert.ok(named.includes("blog"))
   assert.deepEqual(named.filter((id) => !WINDOW_IDS.some((known) => known === id)), [])
 })

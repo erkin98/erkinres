@@ -64,13 +64,6 @@ const ICONS = {
       <path className="fill-none stroke-ink" d="M1.5 3.5 8 9l6.5-5.5" />
     </>
   ),
-  prompt: (
-    <>
-      <path className="fill-face stroke-ink" d="M.5 1.5h15v13H.5z" />
-      <path className="fill-ink" d="M2 4h12v9H2z" />
-      <path className="fill-none stroke-light" d="m3.500 6 2.500 2-2.500 2M8 10.500h4" />
-    </>
-  ),
   notepad: (
     <>
       <path className="fill-paper stroke-ink" d="M2.5 2.5h9v12h-9z" />

@@ -95,12 +95,12 @@ test.describe("pull requests", () => {
   })
 
   test("say so when the code is not here, or cannot be loaded", async ({ page }) => {
-    await page.route("**/files.json", (route) => route.abort())
+    await page.route("**/diffs.json", (route) => route.abort())
     await visit(page)
     const link = win(page, "pulls").getByRole("link", { name: /pycrdt/ })
     await link.click()
     await expect(win(page, "pull")).toContainText("could not be loaded")
-    await page.unroute("**/files.json")
+    await page.unroute("**/diffs.json")
     await link.click()
     await expect(win(page, "pull").locator("ins")).toHaveCount(1)
     await win(page, "pulls").getByRole("link", { name: /Hardened/ }).click()

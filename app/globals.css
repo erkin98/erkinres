@@ -688,89 +688,7 @@
     @apply text-2xl font-bold;
   }
 
-  /* Command prompt */
-  .prompt {
-    @apply flex h-full flex-col gap-2;
-  }
-
-  .examples {
-    @apply flex flex-wrap gap-1.5;
-  }
-
-  .examples .btn {
-    @apply font-mono;
-  }
-
-  .screen {
-    @apply min-h-48 flex-1 cursor-text overflow-y-auto bg-edge p-2 font-mono text-sm leading-snug text-face;
-    /* On a short phone the whole of it stays in view, so that an answer is seen. */
-    max-height: min(26rem, 100svh - 21rem);
-    font-variant-ligatures: none;
-  }
-
-  .screen li {
-    @apply mb-2;
-  }
-
-  .typed {
-    @apply text-light;
-  }
-
-  .screen pre {
-    @apply whitespace-pre-wrap font-mono;
-    overflow-wrap: anywhere;
-  }
-
-  .screen .allowed strong {
-    color: #7dff7d;
-  }
-
-  .screen .refused strong {
-    color: #ff9d9d;
-  }
-
-  .screen .ask strong {
-    @apply text-note;
-  }
-
-  .screen small {
-    @apply text-[0.8125rem];
-    color: #a8a8a8;
-  }
-
-  .ask {
-    @apply my-1;
-  }
-
-  .ask .btn {
-    @apply mr-1.5 mt-1.5 font-sans;
-  }
-
-  .ask .btn:focus-visible,
-  .screen a:focus-visible {
-    outline-color: theme('colors.note');
-  }
-
-  .line {
-    @apply flex gap-1.5;
-  }
-
-  .line input {
-    @apply min-w-0 flex-1 bg-transparent text-light outline-none placeholder:text-[#a8a8a8];
-    caret-color: theme('colors.light');
-  }
-
-  /* No prompt while a command is being answered. It keeps its place, and the focus. */
-  .line[data-busy] {
-    opacity: 0;
-  }
-
   @media (pointer: coarse) {
-    /* Safari on phones zooms in on smaller fields. */
-    .line input {
-      @apply text-base;
-    }
-
     .cols a,
     .toc a,
     .meta a,
@@ -783,11 +701,6 @@
     .win :is(h2, h3) > a {
       @apply inline-block;
     }
-  }
-
-  .line:focus-within {
-    outline: 1px dotted theme('colors.face');
-    outline-offset: 2px;
   }
 
   .btn[aria-pressed='true'] {
@@ -959,17 +872,5 @@
   .desk-only,
   .print-only {
     display: none;
-  }
-
-  /* On the other pages the prompt would only follow what the reader came for. */
-  .single #prompt {
-    display: none;
-  }
-
-  @media (scripting: none) {
-    #prompt,
-    a[href$='#prompt'] {
-      display: none;
-    }
   }
 }

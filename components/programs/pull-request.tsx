@@ -4,8 +4,7 @@ import { useEffect, useState } from "react"
 import ExternalLink from "@/components/external-link"
 import { diffName, type PullRequest as Pull, pullUrl } from "@/lib/content"
 import { type DiffFile, parseDiff } from "@/lib/diff"
-import { loadFiles } from "@/lib/files"
-import { HOME } from "@/lib/shell"
+import { loadDiffs } from "@/lib/diffs"
 
 const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" })
 
@@ -21,8 +20,8 @@ export default function PullRequest({ pr }: { pr: Pull }) {
 
   useEffect(() => {
     let wanted = true
-    loadFiles().then(
-      (all) => wanted && setFiles(parseDiff(all[`${HOME}/${diffName(pr)}`] ?? "")),
+    loadDiffs().then(
+      (all) => wanted && setFiles(parseDiff(all[diffName(pr)] ?? "")),
       () => wanted && setFiles("failed"),
     )
     return () => {

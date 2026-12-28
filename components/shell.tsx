@@ -19,9 +19,6 @@ export default function Shell({ home = false, windows, open }: Props) {
                 <a href={id === "about" && !home ? "/" : href}>{name}</a>
               </li>
             ))}
-            <li>
-              <a href={home ? "#prompt" : "/#prompt"}>Prompt</a>
-            </li>
           </ul>
         </nav>
       </header>

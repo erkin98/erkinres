@@ -9,7 +9,6 @@ import StartMenu, { type Entry } from "@/components/desktop/start-menu"
 import Window, { type WindowSpec } from "@/components/desktop/window"
 import Icon from "@/components/icon"
 import Notepad from "@/components/programs/notepad"
-import Prompt from "@/components/programs/prompt"
 import PullRequest from "@/components/programs/pull-request"
 import { diffName, type PullRequest as Pull, PULL_REQUESTS } from "@/lib/content"
 import { close, type Desk, find, front, minimise, minimiseAll, place, show, startWith, tidy, toggleMaximised, type WindowId } from "@/lib/desk"
@@ -41,7 +40,6 @@ function OnDemand({ open, children }: { open: boolean; children: ReactNode }) {
 }
 
 const PROGRAMS: WindowSpec[] = [
-  { id: "prompt", name: "Command prompt", icon: "prompt", title: "Command prompt: minitui’s permission engine", heading: true, body: <Prompt /> },
   { id: "notepad", name: "Notepad", icon: "notepad", title: "Notepad", deskOnly: true, body: <Notepad /> },
 ]
 
@@ -97,17 +95,15 @@ export default function Desktop({ portfolio, windows, open }: Props) {
   const [desk, setDesk] = useState<Desk>(() => startWith(open))
   const [pull, setPull] = useState<Pull>()
   const active = front(desk)
-  // On small screens this is the reading order, and the prompt comes right after the pull requests.
-  const at = windows.findIndex((spec) => spec.id === "pulls") + 1 || windows.length
-  const all = [...windows.slice(0, at), ...(pull ? [pullWindow(pull)] : []), ...PROGRAMS, ...windows.slice(at), ...games(desk)]
+  const all = [...windows, ...(pull ? [pullWindow(pull)] : []), ...PROGRAMS, ...games(desk)]
   const entries = (specs: WindowSpec[]): Entry[] => specs.map(({ id, name, icon }) => ({ id, name, icon, href: `#${id}` }))
 
   const showAndFocus = (id: string) => {
     flushSync(() => setDesk((now) => show(now, id)))
     if (!isDesk()) return
     const win = document.getElementById(id)
-    // Where a window is for typing, typing can start at once. An open question comes before that.
-    const field = win?.querySelector<HTMLElement>("[data-no], [data-start-here]")
+    // Where a window is for typing or reading, that can start at once.
+    const field = win?.querySelector<HTMLElement>("[data-start-here]")
     ;(field ?? win)?.focus()
   }
 

@@ -22,7 +22,7 @@ export type PullRequest = (typeof PULL_REQUESTS)[number]
 
 export const pullUrl = ({ org, repo, number }: PullRequest) => `https://github.com/${org}/${repo}/pull/${number}`
 
-/** Where its change is saved: in `content`, and among the files that the command prompt reads. */
+/** Where its change is saved, in `content`. */
 export const diffName = ({ repo, number }: PullRequest) => `pull-requests/${repo}-${number}.diff`
 
 export type Project = {
