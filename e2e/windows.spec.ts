@@ -4,10 +4,10 @@ import { box, pull, shortcut, visit, win } from "./desk.ts"
 test.beforeEach(({ page }) => visit(page))
 
 for (const [width, height] of [[1200, 580], [1280, 720], [1920, 1080]] as const) {
-  test(`four windows open side by side at ${width} by ${height}`, async ({ page }) => {
+  test(`three windows open side by side at ${width} by ${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     await expect(win(page, "about")).toHaveAttribute("data-active")
-    const boxes = await Promise.all((["about", "pulls", "prompt", "blog"] as const).map((id) => box(win(page, id))))
+    const boxes = await Promise.all((["about", "pulls", "blog"] as const).map((id) => box(win(page, id))))
     for (const [i, a] of boxes.entries()) {
       for (const b of boxes.slice(i + 1)) {
         const apart = a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y
@@ -15,7 +15,9 @@ for (const [width, height] of [[1200, 580], [1280, 720], [1920, 1080]] as const)
       }
     }
     await expect(page.getByRole("link", { name: /^Email/ })).toBeInViewport({ ratio: 1 })
+    await expect(win(page, "pulls").locator("tbody tr").last(), "all pull requests without scrolling").toBeInViewport({ ratio: 0.9 })
     await expect(win(page, "blog").getByRole("heading", { level: 3 })).toBeInViewport({ ratio: 1 })
+    await expect(win(page, "prompt")).toBeHidden()
   })
 }
 
@@ -105,23 +107,26 @@ test("every shortcut opens its window with the focus in it, and no other window 
 
 test("no link on the desktop leads away from it", async ({ page }) => {
   await win(page, "notepad").evaluate((element) => ((element as HTMLElement).dataset.same = "yes"))
-  const links = page.locator("#main a[href], .icons a[href]")
+  // Windows that are closed count too, but not the list of posts, which is only for small screens. The contents of the
+  // Blog window change with every click and have a test of their own.
+  const links = page.locator("#main a[href]:not(.book + .sunk a, #contents a), .icons a[href]")
   for (const link of await links.all()) {
     if ((await link.getAttribute("target")) === "_blank" || (await link.getAttribute("href"))?.startsWith("mailto:")) continue
     await link.dispatchEvent("click")
   }
-  await expect(win(page, "post")).toBeVisible()
   await expect(win(page, "notepad")).toHaveAttribute("data-same", "yes")
-  for (const id of ["about", "pulls", "prompt", "blog"] as const) await expect(win(page, id)).not.toHaveAttribute("data-closed")
+  for (const id of ["about", "pulls", "blog"] as const) await expect(win(page, id)).not.toHaveAttribute("data-closed")
 })
 
 test("text keeps its distance from the edge of the box it is in", async ({ page }) => {
-  for (const name of ["Projects", "Experience", "Skills", "Contact"]) await shortcut(page, name).click()
-  for (const id of ["about", "prompt", "blog", "projects", "experience", "skills", "contact"] as const) {
+  for (const name of ["Command prompt", "Projects", "Experience", "Skills", "Contact"]) await shortcut(page, name).click()
+  for (const id of ["about", "pulls", "prompt", "blog", "projects", "experience", "skills", "contact"] as const) {
     const inset = await win(page, id).locator(".wb").evaluate((body) => {
       const texts = document.createTreeWalker(body, NodeFilter.SHOW_TEXT)
       const insets: number[] = []
       while (texts.nextNode()) {
+        // Only for screen readers, so it has no place on the screen.
+        if (texts.currentNode.parentElement?.closest(".sr-only")) continue
         const range = document.createRange()
         range.selectNodeContents(texts.currentNode)
         const [first] = range.getClientRects()

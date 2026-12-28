@@ -225,54 +225,70 @@
     @apply basis-full sm:basis-auto;
   }
 
-  /* Pull requests: a table that turns into a list on phones. */
-  .prs {
+  /* Pull requests and posts: a table that turns into a list on phones. */
+  .rows {
     @apply w-full border-collapse text-left;
   }
 
-  .prs :is(th, td) {
+  .rows :is(th, td) {
     @apply px-2 py-1 text-left align-top;
   }
 
-  .prs thead th {
+  .rows thead th {
     @apply whitespace-nowrap bg-face text-sm font-normal;
     box-shadow: var(--raised);
   }
 
-  .prs tbody tr + tr {
+  .rows tbody tr + tr {
     @apply border-t border-face;
   }
 
-  .prs .date {
+  .rows .date {
     @apply whitespace-nowrap text-sm leading-6 text-muted;
   }
 
-  .prs :is(.repo, .num) {
+  .rows :is(.repo, .num) {
     @apply font-mono text-sm leading-6 sm:whitespace-nowrap;
   }
 
-  .prs a {
+  .rows a {
     @apply block;
   }
 
+  .rows .title {
+    @apply sm:w-60;
+  }
+
+  .rows .title svg {
+    @apply float-left mr-1.5 mt-1;
+  }
+
+  .rows .title a {
+    @apply overflow-hidden;
+  }
+
   @media not all and (min-width: theme('screens.sm')) {
-    .prs thead {
+    .rows thead {
       @apply sr-only;
     }
 
-    .prs tbody tr {
+    .rows tbody tr {
       @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-2.5 px-2.5 py-2;
     }
 
-    .prs tbody td {
+    .rows tbody td {
       @apply block p-0;
     }
 
-    .prs .change {
+    .rows .title {
+      @apply col-span-full;
+    }
+
+    .rows :is(.change, .summary) {
       @apply col-span-full row-start-2;
     }
 
-    .prs .date {
+    .rows .date {
       @apply col-span-full row-start-3;
     }
   }
@@ -589,6 +605,64 @@
     @apply border-t-2 border-face;
   }
 
+  /* The Blog window as a help book. Small screens show the list after it, unless someone is reading. */
+  .book {
+    @apply hidden flex-col gap-1.5;
+  }
+
+  .book[data-reading] {
+    @apply flex;
+  }
+
+  .book[data-reading] + .sunk {
+    @apply hidden;
+  }
+
+  .tools {
+    @apply flex flex-none flex-wrap gap-1.5;
+  }
+
+  .panes-of-book {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .toc {
+    @apply p-2 text-sm leading-snug;
+  }
+
+  .toc ul ul {
+    @apply ml-[1.125rem];
+  }
+
+  .toc a {
+    @apply flex items-start gap-1.5 px-1 py-[0.1875rem] text-ink no-underline;
+  }
+
+  .toc a:hover span {
+    @apply underline;
+  }
+
+  .toc a[aria-current] span {
+    @apply bg-accent text-light;
+  }
+
+  .toc a:focus-visible {
+    outline: 1px dotted theme('colors.ink');
+    outline-offset: 0;
+  }
+
+  .toc span {
+    @apply px-0.5;
+  }
+
+  .book .prose h4 {
+    @apply mt-6 scroll-mt-3 text-lg leading-snug;
+  }
+
+  .book .prose h5 {
+    @apply mt-5 font-bold;
+  }
+
   /* Contact and the not-found dialog */
   .reach {
     @apply flex flex-wrap items-center gap-3;
@@ -698,9 +772,16 @@
     }
 
     .cols a,
+    .toc a,
     .meta a,
     .win :is(h2, h3) > a {
-      @apply inline-block py-2.5;
+      @apply py-2.5;
+    }
+
+    .cols a,
+    .meta a,
+    .win :is(h2, h3) > a {
+      @apply inline-block;
     }
   }
 

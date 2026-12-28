@@ -19,6 +19,7 @@
   .after,
   .btn svg,
   #prompt,
+  .book,
   [role='menu'] {
     display: none !important;
   }
@@ -61,7 +62,7 @@
     padding: 0;
   }
 
-  .prs thead th {
+  .rows thead th {
     box-shadow: none;
   }
 
@@ -88,6 +89,11 @@
   }
 
   .print-only {
+    display: block;
+  }
+
+  /* The list of posts, also while one of them is being read. */
+  .book[data-reading] + .sunk {
     display: block;
   }
 

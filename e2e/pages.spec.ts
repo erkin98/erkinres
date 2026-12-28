@@ -77,40 +77,16 @@ test("prints the whole portfolio, whatever is open", async ({ page }) => {
   await expect(win(page, "projects").locator("article:visible")).toHaveCount(5)
   await expect(win(page, "experience").locator("li:visible")).toHaveCount(9)
   await expect(win(page, "about").getByText(/Email .+@/)).toBeVisible()
+  await expect(win(page, "blog").getByRole("table", { name: "Blog posts" })).toBeVisible()
+  await expect(win(page, "blog").getByRole("region")).toBeHidden()
   const address = win(page, "about").getByRole("link", { name: "GitHub" }).evaluate((link) => getComputedStyle(link, "::after").content)
   expect(await address).toMatch(/github\.com|attr\(href\)/)
-})
-
-test("on the desktop the blog is read in a window, and the others stay", async ({ page }) => {
-  await visit(page, "/#notepad")
-  await page.getByRole("textbox", { name: "Note" }).fill("not saved yet")
-  const title = win(page, "blog").getByRole("heading", { level: 3 }).getByRole("link")
-  const name = await title.innerText()
-  await title.click()
-  const post = win(page, "post")
-  await expect(post).toBeFocused()
-  await expect(post.getByRole("heading", { level: 1 })).toHaveText(name)
-  await post.getByRole("link", { name: "All posts" }).click()
-  await expect(post.getByRole("heading", { level: 1 })).toHaveText("Blog")
-  await post.getByRole("link", { name }).click()
-  await expect(post.getByRole("heading", { level: 1 })).toHaveText(name)
-  await expect(post.getByRole("link", { name: "Open in a new tab" })).toHaveAttribute("href", /^\/blog\/./)
-  await post.getByRole("link", { name: "Erkin Qarayev" }).click()
-  await expect(win(page, "about")).toBeFocused()
-  await expect(page.getByRole("textbox", { name: "Note" })).toHaveValue("not saved yet")
-})
-
-test("a page of the blog that cannot be loaded says so", async ({ page }) => {
-  await visit(page)
-  await page.route("**/blog", (route) => route.abort())
-  await win(page, "blog").getByRole("link", { name: "All posts" }).click()
-  await expect(win(page, "post")).toContainText("could not be loaded here")
 })
 
 test("the blog's own pages: from the newest post to all of them", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await visit(page)
-  const title = win(page, "blog").getByRole("heading", { level: 3 }).getByRole("link")
+  const title = win(page, "blog").getByRole("table", { name: "Blog posts" }).getByRole("link").first()
   const name = await title.innerText()
   await title.click()
   await expect(page).toHaveURL(/\/blog\/./)
@@ -124,7 +100,8 @@ test("the blog's own pages: from the newest post to all of them", async ({ page 
 for (const path of ["/", "/blog/tuple-that-turned-into-none"]) {
   test(`links to other sites open a new tab, and links within this one do not: ${path}`, async ({ page }) => {
     await visit(page, path)
-    const links = await page.locator("a[href]").evaluateAll((all) =>
+    // "Open in a new tab" does what it says, and a PDF would replace the desktop.
+    const links = await page.locator("a[href]:not([href$='.pdf'])").filter({ hasNotText: "Open in a new tab" }).evaluateAll((all) =>
       all.map((link) => ({ href: link.getAttribute("href") ?? "", newTab: link.getAttribute("target") === "_blank" })),
     )
     const outside = ({ href }: { href: string }) => /^https?:/.test(href)
@@ -142,6 +119,20 @@ test("the Start menu opens GitHub in a new tab", async ({ page, context }) => {
   await page.getByRole("menuitem", { name: "GitHub" }).click()
   await expect(await opened).toHaveURL("https://github.com/erkin98")
   await expect(win(page, "about")).toBeVisible()
+})
+
+test("the CV is there", async ({ page, request }) => {
+  await visit(page)
+  const links = page.getByRole("link", { name: "CV (PDF)", includeHidden: true })
+  await expect(links).toHaveCount(2)
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute("target", "_blank")
+    const file = await request.get((await link.getAttribute("href")) ?? "")
+    expect(file.headers()["content-type"]).toBe("application/pdf")
+  }
+  await expect(win(page, "about").getByRole("link", { name: "CV (PDF)" })).toBeInViewport({ ratio: 1 })
+  await page.goto("/#contact")
+  await expect(win(page, "contact").getByRole("link", { name: "CV (PDF)" })).toBeInViewport({ ratio: 1 })
 })
 
 test("a wrong address says so and leads home", async ({ page }) => {

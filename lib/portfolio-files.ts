@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import { DATES, diffName, EMAIL, EMPLOYER, GITHUB, HIGHLIGHTS, LINKEDIN, MORE_HIGHLIGHTS, PROJECTS, PULL_REQUESTS, type PullRequest, pullUrl, ROLE, SKILL_GROUPS } from "./content"
+import { CV, DATES, diffName, EMAIL, EMPLOYER, GITHUB, HIGHLIGHTS, LINKEDIN, LOOKING_FOR, MORE_HIGHLIGHTS, PROJECTS, PULL_REQUESTS, type PullRequest, pullUrl, ROLE, SKILL_GROUPS } from "./content"
 import { getPosts } from "./posts"
 import { type Files, HOME } from "./shell"
 
@@ -17,8 +17,8 @@ function pullRequest(pr: PullRequest): string {
 /** The portfolio as the text files that the command prompt can list and read. */
 export function portfolioFiles(): Files {
   const files: Record<string, string> = {
-    "about.txt": `Erkin Qarayev\n${ROLE}\n\nLast employer: ${EMPLOYER}, ${DATES}\nLocation: Baku, Azerbaijan (UTC+4)\nOpen to remote roles.`,
-    "contact.txt": `Email: ${EMAIL}\nGitHub: ${GITHUB}\nLinkedIn: ${LINKEDIN}`,
+    "about.txt": `Erkin Qarayev\n${ROLE}\n\nLast employer: ${EMPLOYER}, ${DATES}\nLocation: Baku, Azerbaijan (UTC+4)\n${LOOKING_FOR}`,
+    "contact.txt": `Email: ${EMAIL}\nGitHub: ${GITHUB}\nLinkedIn: ${LINKEDIN}\nCV: https://erkinres.netlify.app${CV}`,
     "experience.txt": `Software Engineer, ${EMPLOYER}\n${DATES}\n\n${list([...HIGHLIGHTS, ...MORE_HIGHLIGHTS])}`,
     "skills.txt": SKILL_GROUPS.map(({ title, skills, note }) => `${title}: ${skills.join(", ")}\n  ${note}`).join("\n"),
   }

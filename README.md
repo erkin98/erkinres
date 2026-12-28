@@ -62,7 +62,7 @@ lib/                    # Portfolio text, window rules, the prompt's files, note
 
 ## Editing the portfolio
 
-Projects, experience, skills and pull requests are lists in `lib/content.ts`. The introduction is in `components/content/about.tsx`, with a plain-text copy for the prompt in `lib/portfolio-files.ts`.
+Projects, experience, skills and pull requests are lists in `lib/content.ts`. The introduction is in `components/content/about.tsx`, with a plain-text copy for the prompt in `lib/portfolio-files.ts`. The CV is `public/Erkin_Qarayev_CV.pdf`; replace the file to update it.
 
 To add a pull request, add a line to `PULL_REQUESTS` with the date and size GitHub shows. To show its code on the desktop, save `https://github.com/<org>/<repo>/pull/<number>.diff` as `content/pull-requests/<repo>-<number>.diff`, then run `pnpm test`.
 
@@ -81,15 +81,15 @@ draft: true
 Markdown text.
 ```
 
-Drafts show only in `pnpm dev`. Remove the `draft` line to publish. A mistake in the header or file name stops the build with a message. Once a post is published, the blog is in the menus, and its window with the newest post is open at the start.
+Drafts show only in `pnpm dev`. Remove the `draft` line to publish. A mistake in the header or file name stops the build with a message. Once a post is published, the blog is in the menus, and its window, with the newest post, is open at the start.
 
-On the desktop a post opens in a window, read from its own page, so that the other windows stay. On small screens, and in a new tab, it is a page.
+On the desktop the Blog window is a help book: the posts and their sections (`##` headings) on the left, the text on the right. Each has an address such as `/#post-<address>`, so Back works. The text is part of the home page. On small screens there is a list instead, and a post has a page of its own.
 
 ## Windows
 
 Which windows are open, and in what order, is one list in `lib/desk.ts`. A window's place comes from `app/desk.css` until someone moves it, so "Tidy windows" only has to forget the moves, sizes and minimising. A new window needs its name in `WINDOW_IDS` there and its place in the stylesheet.
 
-The page is a desktop from 1200 by 580 pixels, the smallest size at which the opening windows fit without covering each other. The Blog window gets the height that is left, always enough for its title. Below 1279 pixels wide the pull request list leaves out its dates. The condition is in `lib/desk-media.ts` and `app/desk.css`, and a test keeps the two equal.
+The page is a desktop from 1200 by 580 pixels, the smallest size at which the opening windows fit without covering each other. Below 1279 pixels wide the pull request list leaves out its dates. The condition is in `lib/desk-media.ts` and `app/desk.css`, and a test keeps the two equal.
 
 ## Pull requests
 

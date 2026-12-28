@@ -1,6 +1,6 @@
 import ExternalLink from "@/components/external-link"
 import Icon from "@/components/icon"
-import { DATES, EMAIL, EMPLOYER, GITHUB, LINKEDIN, ROLE } from "@/lib/content"
+import { CV, DATES, EMAIL, EMPLOYER, GITHUB, LINKEDIN, LOOKING_FOR, ROLE } from "@/lib/content"
 
 export default function About() {
   return (
@@ -11,7 +11,7 @@ export default function About() {
         4+ years shipping production software at {EMPLOYER}, on a JupyterLab-based analytics platform. Now building{" "}
         <a href="#p-minitui">minitui</a>, a terminal agent that builds small apps on demand and runs
         them behind a permission gate and an OS sandbox.{" "}
-        <strong>Open to remote roles.</strong>
+        <strong>{LOOKING_FOR}</strong>
       </p>
       <dl className="facts sunk">
         <div>
@@ -36,6 +36,9 @@ export default function About() {
         <ExternalLink className="btn" href={LINKEDIN}>
           LinkedIn
         </ExternalLink>
+        <a className="btn" href={CV} target="_blank">
+          CV (PDF)
+        </a>
       </div>
     </>
   )
