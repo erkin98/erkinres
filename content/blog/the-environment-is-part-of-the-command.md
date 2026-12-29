@@ -1,8 +1,7 @@
 ---
 title: The environment is part of the command
 summary: An AI agent can ask for a harmless command and change what it does with one environment variable. Here is how, and what I changed in jupyter-ai-acp-client.
-date: 2026-12-26
-draft: true
+date: 2026-12-29
 ---
 
 jupyter-ai-acp-client connects Jupyter AI to agents that speak the Agent Client Protocol. When an agent wants to run something, it sends a request with a command, its arguments and, if it likes, a list of environment variables.
